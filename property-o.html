@@ -33,6 +33,10 @@
 @font-face{font-family:"Recia";src:url("assets/2fe26049d57776084704b6b7638eaed9.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Recia";src:url("assets/8caf41a5da7693edde62148cadd5c52a.otf") format("opentype");font-weight:700;font-style:italic;font-display:swap}
 body{margin:0}
+.fq-thumb{transition:opacity .2s, outline-color .2s}
+.fq-thumb:hover{opacity:1 !important}
+.fq-card{transition:transform .35s ease, box-shadow .35s ease}
+.fq-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(38,28,25,0.12)}
 a{color:#A45F4C}a:hover{color:#261C19}
 </style>
 <style>
@@ -54,6 +58,9 @@ body{margin:0}
 .fbh-cta{background:#A45F4C;color:#F4EEEA;transition:background .35s ease,color .35s ease}
 .fbh.is-scrolled .fbh-cta{background:#261C19;color:#F4EEEA}
 .fbh a,.fbh button{transition:color .35s ease,border-color .35s ease}
+.fbh-lbl{font-size:11px;letter-spacing:0.2em;color:#A45F4C}
+.fbh-in{font-family:General Sans,sans-serif;font-size:16px;color:#261C19;background:transparent;border:none;border-bottom:1px solid rgba(38,28,25,0.35);padding:9px 0;border-radius:0;outline-offset:4px;width:100%;box-sizing:border-box}
+.fbh-in:focus{border-bottom-color:#A45F4C}
 </style>
 <style>
 @font-face{font-family:"Recia";src:url("assets/c1a434865c74be167c97739b9eb11b25.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
@@ -65,46 +72,138 @@ body{margin:0}
 @font-face{font-family:"Recia";src:url("assets/2fe26049d57776084704b6b7638eaed9.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Recia";src:url("assets/8caf41a5da7693edde62148cadd5c52a.otf") format("opentype");font-weight:700;font-style:italic;font-display:swap}
 body{margin:0}
+
+.rs-lockup{display:inline-flex;align-items:center;gap:12px}.rs-logo{display:inline-block;aspect-ratio:185/24;background:currentColor;-webkit-mask:url("assets/77b155b4f70a2380ffa451d2ed8a4cc4.svg") center/contain no-repeat;mask:url("assets/77b155b4f70a2380ffa451d2ed8a4cc4.svg") center/contain no-repeat}.rs-group{font-family:General Sans,sans-serif;font-size:11px;letter-spacing:0.42em;padding-left:12px;border-left:1px solid currentColor;line-height:1.6}
 </style>
 <style>html{scroll-behavior:smooth}body{margin:0;background:#F4EEEA}#root{min-height:100vh}</style>
 </head>
 <body>
 <div id="root"></div>
-<template data-dc="Fracao-O"><dc-import name="Fracao" code="O"></dc-import></template>
-<template data-dc="Fracao">
+<template data-dc="Fracao-O"><dc-import name="Fracao2" code="O"></dc-import></template>
+<template data-dc="Fracao2">
 <div style="font-family: General Sans, sans-serif; color: #261C19; background: #F4EEEA; width: 100%">
 
 <div style="position: sticky; top: 0; z-index: 50"><dc-import name="Header" active="residences" hint-size="100%,74px"></dc-import></div>
 
 <div style="max-width: 1240px; margin: 0 auto; padding: 20px 5%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #5A4A44">
 <span><a href="properties.html" style="color: #5A4A44">Properties</a> / {{typeLabel}} / Property {{code}}</span>
-<span style="display: flex; gap: 20px"><a href="{{prevHref}}">← Property {{prev}}</a><a href="{{nextHref}}">Property {{next}} →</a></span>
+<span style="display: flex; gap: 20px"><a href="{{prevHref}}" style="color: #5A4A44">← Property {{prev}}</a><a href="{{nextHref}}" style="color: #5A4A44">Property {{next}} →</a></span>
 </div>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 24px 5% 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: stretch">
-<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 22px; justify-content: center">
-<span style="font-size: 12px; letter-spacing: 0.3em; color: #A45F4C">PROPERTY</span>
+<section style="max-width: 1240px; margin: 0 auto; padding: 16px 5% 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 22px">
+<span style="font-size: 12px; letter-spacing: 0.3em; color: #A45F4C">{{kindUp}}</span>
 <h1 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; text-transform: uppercase; font-size: 120px; line-height: 0.95">{{code}}</h1>
 <p style="margin: 0; font-family: Recia, Georgia, serif; font-size: 26px; font-style: italic; color: #A45F4C">{{typeLabel}}</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.7; max-width: 460px">{{intro}}</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(38,28,25,0.15); border: 1px solid rgba(38,28,25,0.15); margin-top: 8px; border-radius: 6px; overflow: hidden">
-<div style="background: #F4EEEA; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; letter-spacing: 0.2em; color: #A45F4C">INTERIOR</span><span style="font-family: Recia, Georgia, serif; font-size: 30px">{{interior}}</span></div>
-<div style="background: #F4EEEA; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; letter-spacing: 0.2em; color: #A45F4C">BALCONIES</span><span style="font-family: Recia, Georgia, serif; font-size: 30px">{{balcony}}</span></div>
-<div style="background: #F4EEEA; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; letter-spacing: 0.2em; color: #A45F4C">{{outLabelUp}}</span><span style="font-family: Recia, Georgia, serif; font-size: 30px">{{outVal}}</span></div>
-<div style="background: #261C19; color: #F4EEEA; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; letter-spacing: 0.2em; color: #D17A54">TOTAL AREA</span><span style="font-family: Recia, Georgia, serif; font-size: 30px">{{total}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(38,28,25,0.15); border: 1px solid rgba(38,28,25,0.15); border-radius: 6px; overflow: hidden">
+<sc-for list="{{keyStats}}" as="k" hint-placeholder-count="4">
+<div style="{{k.box}}"><svg width="24" height="24" viewBox="0 0 256 256" aria-hidden="true" fill="{{k.ic}}"><path d="{{k.d}}"></path></svg><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; letter-spacing: 0.2em; color: {{k.lc}}">{{k.label}}</span><span style="font-family: Recia, Georgia, serif; font-size: 26px">{{k.value}}</span></span></div>
+</sc-for>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px">
 <a href="#info" style="background: #A45F4C; color: #F4EEEA; text-decoration: none; padding: 15px 24px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px">Request information</a>
 <a href="#plan" style="border: 1px solid #261C19; color: #261C19; text-decoration: none; padding: 15px 24px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px">View floor plan</a>
+<a href="#brochure" style="display: inline-flex; align-items: center; gap: 8px; color: #261C19; text-decoration: none; padding: 15px 4px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid transparent"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Brochure</a>
 </div>
 </div>
-<div style="flex: 1.3 1 520px; display: flex; justify-content: center; align-items: center">
-<div style="position: relative; width: 100%; max-width: 480px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 9999px 9999px 0 0">
-<img src="{{heroSrc}}" alt="{{heroAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+
+<div style="flex: 1.5 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div role="tablist" aria-label="Gallery" style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}" style="{{tb.style}}">{{tb.label}} <span style="opacity: 0.6">· {{tb.count}}</span></button>
+</sc-for>
+</div>
+<div style="position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #EBE2DC">
+<sc-if value="{{cur.hasImg}}" hint-placeholder-val="{{ true }}">
+<img src="{{cur.src}}" alt="{{cur.cap}}" style="{{cur.imgStyle}}">
+</sc-if>
+<sc-if value="{{cur.noImg}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 1px dashed #A45F4C; border-radius: 6px; text-align: center; padding: 24px">
+<svg width="56" height="56" viewBox="0 0 256 256" aria-hidden="true" fill="#A45F4C"><path d="M216,76H28V48a4,4,0,0,0-8,0V208a4,4,0,0,0,8,0V172H244v36a4,4,0,0,0,8,0V112A36,36,0,0,0,216,76ZM28,84h80v80H28Zm88,80V84H216a28,28,0,0,1,28,28v52Z"></path></svg>
+<span style="font-size: 12px; letter-spacing: 0.2em; color: #A45F4C">[ PHOTO TO FOLLOW ]</span>
+<span style="font-family: Recia, Georgia, serif; font-size: 24px">{{cur.cap}}</span>
+</div>
+</sc-if>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="background: rgba(38,28,25,0.72); color: #F4EEEA; padding: 8px 14px; border-radius: 6px; font-size: 13px">{{cur.cap}}</span>
+<span style="display: flex; align-items: center; gap: 8px">
+<span style="background: rgba(38,28,25,0.72); color: #F4EEEA; padding: 8px 12px; border-radius: 6px; font-size: 12px; letter-spacing: 0.1em">{{counter}}</span>
+<button type="button" onClick="{{prevImg}}" aria-label="Previous photo" style="width: 44px; height: 44px; border: none; border-radius: 6px; background: #F4EEEA; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true" fill="#261C19"><path d="M162.83,205.17a4,4,0,0,1-5.66,5.66l-80-80a4,4,0,0,1,0-5.66l80-80a4,4,0,1,1,5.66,5.66L85.66,128Z"></path></svg></button>
+<button type="button" onClick="{{nextImg}}" aria-label="Next photo" style="width: 44px; height: 44px; border: none; border-radius: 6px; background: #F4EEEA; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true" fill="#261C19"><path d="M178.83,130.83l-80,80a4,4,0,0,1-5.66-5.66L170.34,128,93.17,50.83a4,4,0,0,1,5.66-5.66l80,80A4,4,0,0,1,178.83,130.83Z"></path></svg></button>
+</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{thumbs}}" as="th" hint-placeholder-count="5">
+<button type="button" class="fq-thumb" onClick="{{th.pick}}" aria-label="{{th.cap}}" style="{{th.style}}">
+<sc-if value="{{th.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{th.src}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+<sc-if value="{{th.noImg}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #A45F4C; padding: 4px; text-align: center">{{th.short}}</span></sc-if>
+</button>
+</sc-for>
 </div>
 </div>
 </section>
 
+<section style="background: #213B4F; color: #F4EEEA; padding: 96px 5%">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 12px; letter-spacing: 0.3em; color: #D17A54">HIGHLIGHTS</span>
+<h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: 36px; line-height: 1.12">What makes Property {{code}}</h2>
+</div>
+<span style="font-size: 12px; color: #8099B7">Items marked ◦ are to be confirmed by the developer</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px 32px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; letter-spacing: 0.25em; color: #D17A54; padding-bottom: 12px; border-bottom: 1px solid rgba(244,238,234,0.18)">{{g.title}}</span>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(244,238,234,0.1)">
+<svg width="26" height="26" viewBox="0 0 256 256" aria-hidden="true" style="flex: none" fill="#F4EEEA"><path d="{{it.d}}"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-size: 15px">{{it.label}} <span style="color: #D17A54">{{it.tbc}}</span></span><span style="font-size: 12px; color: #B8C6D6">{{it.value}}</span></span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 5%; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 12px; letter-spacing: 0.3em; color: #A45F4C">VIEWS &amp; ORIENTATION</span>
+<h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: 36px; line-height: 1.12">{{viewsTitle}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A3B35">{{viewsText}}</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{views}}" as="v" hint-placeholder-count="4">
+<div style="border: 1px solid rgba(38,28,25,0.15); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; background: #FBF8F6">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.2em; color: #A45F4C"><svg width="20" height="20" viewBox="0 0 256 256" aria-hidden="true" fill="#A45F4C"><path d="{{v.d}}"></path></svg>{{v.label}}</span>
+<span style="font-family: Recia, Georgia, serif; font-size: 20px">{{v.value}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 380px; display: flex; justify-content: center">
+<div style="position: relative; width: 100%; max-width: 380px; aspect-ratio: 1 / 1">
+<svg viewBox="0 0 200 200" width="100%" height="100%" aria-label="Orientation: {{orientation}}" role="img">
+<circle cx="100" cy="100" r="92" fill="none" stroke="#A45F4C" stroke-width="0.8"></circle>
+<circle cx="100" cy="100" r="70" fill="none" stroke="rgba(164,95,76,0.35)" stroke-width="0.6" stroke-dasharray="2 3"></circle>
+<path d="M100 100 L{{sunX1}} {{sunY1}} A70 70 0 0 1 {{sunX2}} {{sunY2}} Z" fill="rgba(209,122,84,0.22)"></path>
+<line x1="100" y1="8" x2="100" y2="192" stroke="rgba(38,28,25,0.2)" stroke-width="0.6"></line>
+<line x1="8" y1="100" x2="192" y2="100" stroke="rgba(38,28,25,0.2)" stroke-width="0.6"></line>
+<path d="M100 22 L106 40 L100 36 L94 40 Z" fill="#261C19"></path>
+<text x="100" y="18" text-anchor="middle" font-family="Recia, Georgia, serif" font-size="11" fill="#261C19">N</text>
+<text x="100" y="198" text-anchor="middle" font-family="Recia, Georgia, serif" font-size="11" fill="#261C19">S</text>
+<text x="196" y="104" text-anchor="end" font-family="Recia, Georgia, serif" font-size="11" fill="#261C19">E</text>
+<text x="4" y="104" font-family="Recia, Georgia, serif" font-size="11" fill="#261C19">W</text>
+<rect x="84" y="84" width="32" height="32" rx="3" fill="#A45F4C"></rect>
+<text x="100" y="105" text-anchor="middle" font-family="Recia, Georgia, serif" font-size="14" fill="#F4EEEA">{{code}}</text>
+</svg>
+<span style="position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); font-size: 11px; letter-spacing: 0.2em; color: #A45F4C; white-space: nowrap">MAIN EXPOSURE · {{orientation}}</span>
+</div>
+</div>
+</section>
 <section style="background: #EBE2DC; padding: 96px 5%">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px">
 <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 24px">
@@ -143,7 +242,7 @@ body{margin:0}
 <span style="font-size: 12px; letter-spacing: 0.3em; color: #A45F4C">2D FLOOR PLAN</span>
 <h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: 36px; line-height: 1.12">Property {{code}} floor plan</h2>
 </div>
-<a href="contact.html#form" style="border: 1px solid #261C19; color: #261C19; text-decoration: none; padding: 14px 22px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px">Request floor plan (PDF)</a>
+<span style="display: flex; flex-wrap: wrap; gap: 10px"><sc-if value="{{hasPlan}}" hint-placeholder-val="{{ false }}"><a href="{{planSrc}}" download="{{planPdfName}}" style="display: inline-flex; align-items: center; gap: 10px; background: #261C19; color: #F4EEEA; text-decoration: none; padding: 14px 22px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Download floor plan (PDF)</a></sc-if><sc-if value="{{noPlan}}" hint-placeholder-val="{{ true }}"><a href="contact.html#form" style="display: inline-flex; align-items: center; gap: 10px; background: #261C19; color: #F4EEEA; text-decoration: none; padding: 14px 22px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Request floor plan (PDF)</a></sc-if></span>
 </div>
 <sc-if value="{{hasPlan}}" hint-placeholder-val="{{ true }}">
 <div style="background: #FBF8F6; border: 1px solid rgba(38,28,25,0.12); border-radius: 6px; padding: 40px; display: flex; justify-content: center">
@@ -195,19 +294,24 @@ body{margin:0}
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 96px 5%; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<span style="font-size: 12px; letter-spacing: 0.3em; color: #A45F4C">RENDERS</span>
-<h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: 36px; line-height: 1.12">{{galleryTitle}}</h2>
+<span style="font-size: 12px; letter-spacing: 0.3em; color: #A45F4C">SIMILAR PROPERTIES</span>
+<h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: 36px; line-height: 1.12">{{similarTitle}}</h2>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<sc-for list="{{gallery}}" as="g" hint-placeholder-count="4">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="{{g.src}}" alt="{{g.cap}}" style="display: block; width: 100%; height: 320px; object-fit: cover">
-<figcaption style="font-size: 13px; color: #5A4A44">{{g.cap}}</figcaption>
-</figure>
+<a href="properties.html" style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #261C19; text-decoration: none; border-bottom: 1px solid #261C19; padding-bottom: 6px">All 45 properties <span aria-hidden="true">→</span></a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<sc-for list="{{similar}}" as="s" hint-placeholder-count="3">
+<a href="{{s.href}}" class="fq-card" style="display: flex; flex-direction: column; color: #261C19; text-decoration: none; background: #FBF8F6; border: 1px solid rgba(38,28,25,0.12); border-radius: 6px; overflow: hidden">
+<div style="position: relative; height: 200px"><img src="{{s.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; left: 16px; top: 16px; background: #F4EEEA; padding: 6px 12px; border-radius: 6px; font-size: 11px; letter-spacing: 0.15em">{{s.kind}}</span></div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: Recia, Georgia, serif; font-size: 28px">Property {{s.code}}</span><span style="color: #A45F4C">→</span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #5A4A44"><span>{{s.beds}}</span><span>{{s.int}} interior</span><span>{{s.out}}</span></span>
+</div>
+</a>
 </sc-for>
 </div>
-<p style="margin: 0; font-size: 12px; color: #A45F4C">Illustrative 3D renders of the development; they do not show this exact property.</p>
 </section>
 
 <section id="info" style="background: #A45F4C; color: #F4EEEA; padding: 96px 5%">
@@ -216,7 +320,8 @@ body{margin:0}
 <h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: 36px; line-height: 1.12">Interested in Property {{code}}?</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.7">Join the waiting list to be the first to receive the price, detailed floor plan and availability of this property.</p>
 </div>
-<a href="contact.html#form" style="background: #F4EEEA; color: #261C19; text-decoration: none; padding: 16px 30px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px">Request information on Property {{code}}</a>
+<span style="display: flex; flex-wrap: wrap; gap: 12px"><a href="contact.html#form" style="background: #F4EEEA; color: #261C19; text-decoration: none; padding: 16px 30px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px">Request information on Property {{code}}</a>
+<a href="#brochure" style="border: 1px solid #F4EEEA; color: #F4EEEA; text-decoration: none; padding: 16px 28px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px">Get the brochure</a></span>
 </div>
 </section>
 
@@ -244,32 +349,79 @@ body{margin:0}
 </sc-for>
 </nav>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<button type="button" onClick="{{open}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid currentColor; background: transparent; color: inherit; font-family: General Sans, sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Brochure</button>
+<button type="button" onClick="{{open}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid currentColor; background: transparent; color: inherit; font-family: General Sans, sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Get the brochure</button>
 <a href="contact.html#form" class="fbh-cta" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 6px">Waiting List</a>
 </div>
 </header>
 
 <button type="button" onClick="{{open}}" aria-label="Download the brochure" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px 10px 10px; border: none; border-radius: 999px; background: #213B4F; color: #F4EEEA; font-family: General Sans, sans-serif; font-size: 13px; letter-spacing: 0.06em; cursor: pointer; box-shadow: 0 10px 30px rgba(33,59,79,0.35)">
 <span style="width: 40px; height: 40px; border-radius: 50%; background: #F4EEEA; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true" fill="#213B4F"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg></span>
-<span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px"><span style="text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px">Download brochure</span><span style="font-size: 11px; color: #B8C6D6">PDF · 20 pages</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px"><span style="text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px">Get the brochure</span><span style="font-size: 11px; color: #B8C6D6">Free · PDF · 20 pages</span></span>
 </button>
 
 <sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
-<div style="position: fixed; inset: 0; z-index: 80; background: rgba(38,28,25,0.6); display: flex; align-items: center; justify-content: center; padding: 24px">
-<div role="dialog" aria-modal="true" aria-label="Download the brochure" style="position: relative; width: 100%; max-width: 760px; background: #F4EEEA; display: flex; flex-wrap: wrap; box-shadow: 0 30px 80px rgba(38,28,25,0.4)">
-<div style="flex: 1 1 280px; min-height: 340px; position: relative; overflow: hidden">
+<div onClick="{{backdrop}}" style="position: fixed; inset: 0; z-index: 80; background: rgba(38,28,25,0.62); display: flex; align-items: center; justify-content: center; padding: 24px; overflow-y: auto; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px)">
+<div role="dialog" aria-modal="true" aria-label="Request the brochure" class="fbh-modal" style="position: relative; width: 100%; max-width: 920px; max-height: calc(100vh - 48px); overflow-y: auto; background: #F4EEEA; color: #261C19; display: flex; flex-wrap: wrap; border-radius: 6px; box-shadow: 0 30px 80px rgba(38,28,25,0.4)">
+<div style="flex: 1 1 300px; min-height: 260px; position: relative; overflow: hidden; background: #213B4F">
 <img src="assets/865fcdd092c72040262f2a4bb7230a87.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(33,59,79,0.1) 40%, rgba(33,59,79,0.75) 100%)"></div>
-<span style="position: absolute; left: 24px; bottom: 24px; right: 24px; font-family: Recia, Georgia, serif; font-size: 24px; line-height: 1.15; color: #F4EEEA; text-transform: uppercase; letter-spacing: 0.03em">Brochure 2026</span>
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(33,59,79,0.15) 30%, rgba(33,59,79,0.88) 100%)"></div>
+<div style="position: absolute; left: 28px; right: 28px; bottom: 28px; display: flex; flex-direction: column; gap: 14px; color: #F4EEEA">
+<span style="font-family: Recia, Georgia, serif; font-size: 28px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.03em">Brochure 2026</span>
+<span style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #DCE2EA">
+<span>— The story of Ferragudo and the site</span>
+<span>— All 45 properties, with areas</span>
+<span>— Floor plans, rooftops and features</span>
+<span>— Location and distances</span>
+</span>
+<span style="font-size: 11px; letter-spacing: 0.2em; color: #E2A887">PDF · 20 PAGES · 6 MB</span>
 </div>
-<div style="flex: 1 1 320px; padding: 40px 36px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+</div>
+<div style="flex: 1.4 1 380px; padding: 40px 40px 32px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
 <span style="font-size: 11px; letter-spacing: 0.3em; color: #A45F4C">FERRAGUDO BAY</span>
-<h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em">Download the brochure</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A4A44">The story of the place, the 45 properties with their areas, the floor plans and the location, in one document.</p>
-<a href="assets/7adbdbaf1b4a90658fb236abd051cf9e.pdf" download="Ferragudo-Bay-Brochure-2026.pdf" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; background: #213B4F; color: #F4EEEA; text-decoration: none; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Download PDF (6 MB)</a>
-<a href="contact.html#form" style="font-size: 13px; color: #A45F4C">Want first access to prices and availability? Join the waiting list →</a>
+<h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em">Receive the brochure</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A4A44">Leave your details and download it straight away. We will also keep you informed about prices and availability.</p>
+<form onSubmit="{{submit}}" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; padding-top: 4px">
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="fbh-lbl">FIRST NAME *</span><input name="first" type="text" required autocomplete="given-name" class="fbh-in"></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="fbh-lbl">LAST NAME *</span><input name="last" type="text" required autocomplete="family-name" class="fbh-in"></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px"><span class="fbh-lbl">EMAIL *</span><input name="email" type="email" required autocomplete="email" class="fbh-in"></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="fbh-lbl">PHONE</span><input name="phone" type="tel" autocomplete="tel" placeholder="+351" class="fbh-in"></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="fbh-lbl">COUNTRY OF RESIDENCE *</span><select name="country" required class="fbh-in"><option value="">Select</option><option>Portugal</option><option>United Kingdom</option><option>France</option><option>Germany</option><option>Netherlands</option><option>Belgium</option><option>Switzerland</option><option>Ireland</option><option>Sweden</option><option>United States</option><option>Canada</option><option>Brazil</option><option>Other</option></select></label>
+<fieldset style="grid-column: 1 / -1; border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend class="fbh-lbl" style="padding: 0; margin-bottom: 10px">I AM</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{roles}}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
 </div>
-<button type="button" onClick="{{close}}" aria-label="Close" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: none; background: rgba(244,238,234,0.9); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true" fill="#261C19"><path d="M202.83,197.17a4,4,0,0,1-5.66,5.66L128,133.66,58.83,202.83a4,4,0,0,1-5.66-5.66L122.34,128,53.17,58.83a4,4,0,0,1,5.66-5.66L128,122.34l69.17-69.17a4,4,0,1,1,5.66,5.66L133.66,128Z"></path></svg></button>
+</fieldset>
+<fieldset style="grid-column: 1 / -1; border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend class="fbh-lbl" style="padding: 0; margin-bottom: 10px">INTERESTED IN</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 12px; line-height: 1.5; color: #5A4A44; cursor: pointer"><input type="checkbox" required style="margin: 2px 0 0; width: 18px; height: 18px; flex: none; accent-color: #A45F4C"><span>I have read the <a href="#">Privacy Policy</a> and agree that Rising Stone Group processes my details to send me the brochure and answer my request. *</span></label>
+<label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 12px; line-height: 1.5; color: #5A4A44; cursor: pointer"><input type="checkbox" style="margin: 2px 0 0; width: 18px; height: 18px; flex: none; accent-color: #A45F4C"><span>Keep me informed about prices, availability and news from Ferragudo Bay.</span></label>
+<button type="submit" style="grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border: none; border-radius: 6px; background: #A45F4C; color: #F4EEEA; cursor: pointer; font-family: General Sans, sans-serif; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Get the brochure</button>
+</form>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 24px 0; flex: 1; justify-content: center">
+<svg width="48" height="48" viewBox="0 0 256 256" aria-hidden="true" fill="#A45F4C"><path d="M170.83,101.17a4,4,0,0,1,0,5.66l-56,56a4,4,0,0,1-5.66,0l-24-24a4,4,0,0,1,5.66-5.66L112,154.34l53.17-53.17A4,4,0,0,1,170.83,101.17ZM228,128A100,100,0,1,1,128,28,100.11,100.11,0,0,1,228,128Zm-8,0a92,92,0,1,0-92,92A92.1,92.1,0,0,0,220,128Z"></path></svg>
+<h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em">Thank you{{thanksName}}.</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A4A44">Your brochure is ready to download. Our sales team will be in touch at <strong style="color: #261C19">{{sentEmail}}</strong> with prices and availability.</p>
+<a href="assets/7adbdbaf1b4a90658fb236abd051cf9e.pdf" download="Ferragudo-Bay-Brochure-2026.pdf" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; background: #213B4F; color: #F4EEEA; text-decoration: none; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Download the brochure (PDF)</a>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px">
+<a href="properties.html">Explore the 45 properties →</a>
+<a href="contact.html">Book a visit →</a>
+</div>
+</div>
+</sc-if>
+</div>
+<button type="button" onClick="{{close}}" aria-label="Close" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: none; border-radius: 6px; background: rgba(244,238,234,0.92); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true" fill="#261C19"><path d="M202.83,197.17a4,4,0,0,1-5.66,5.66L128,133.66,58.83,202.83a4,4,0,0,1-5.66-5.66L122.34,128,53.17,58.83a4,4,0,0,1,5.66-5.66L128,122.34l69.17-69.17a4,4,0,1,1,5.66,5.66L133.66,128Z"></path></svg></button>
 </div>
 </div>
 </sc-if>
@@ -277,48 +429,60 @@ body{margin:0}
 </div>
 </template>
 <template data-dc="Footer">
-<footer style="font-family: General Sans, sans-serif; background: #261C19; color: #F4EEEA; width: 100%; padding: 96px 5% 36px; box-sizing: border-box">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
+<footer style="font-family: General Sans, sans-serif; background: #261C19; color: #F4EEEA; width: 100%; padding: 88px 5% 32px; box-sizing: border-box">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px; padding-bottom: 56px; border-bottom: 1px solid rgba(244,238,234,0.15)">
-<div style="display: flex; flex-direction: column; gap: 28px">
-<img src="assets/fbb1115a46ec4d32b8b5cf208ae282a5.svg" alt="Ferragudo Bay — Unique Residence" style="display: block; width: 220px; height: auto">
-
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="assets/7adbdbaf1b4a90658fb236abd051cf9e.pdf" download="Ferragudo-Bay-Brochure-2026.pdf" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid #F4EEEA; color: #F4EEEA; text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Download brochure</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; padding-bottom: 48px; border-bottom: 1px solid rgba(244,238,234,0.15)">
+<a href="index.html" aria-label="Ferragudo Bay — home"><img src="assets/fbb1115a46ec4d32b8b5cf208ae282a5.svg" alt="Ferragudo Bay — Unique Residence" style="display: block; width: 210px; height: auto"></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a href="#brochure" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid #F4EEEA; color: #F4EEEA; text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Get the brochure</a>
 <a href="contact.html#form" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #A45F4C; color: #F4EEEA; text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 6px">Join the waiting list</a>
 </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 11px; letter-spacing: 0.25em; color: #D17A54">EXPLORE</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 40px">
+<nav aria-label="Footer" style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 11px; letter-spacing: 0.25em; color: #D17A54; padding-bottom: 6px">EXPLORE</span>
 <a href="the-story.html" style="color: #F4EEEA; text-decoration: none; font-size: 15px">The Story</a>
 <a href="the-project.html" style="color: #F4EEEA; text-decoration: none; font-size: 15px">The Project</a>
 <a href="properties.html" style="color: #F4EEEA; text-decoration: none; font-size: 15px">Properties</a>
 <a href="location.html" style="color: #F4EEEA; text-decoration: none; font-size: 15px">Location</a>
 <a href="gallery.html" style="color: #F4EEEA; text-decoration: none; font-size: 15px">Gallery</a>
-</div>
+<a href="contact.html" style="color: #F4EEEA; text-decoration: none; font-size: 15px">Contact</a>
+</nav>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 11px; letter-spacing: 0.25em; color: #D17A54">CONTACT</span>
+<span style="font-size: 11px; letter-spacing: 0.25em; color: #D17A54; padding-bottom: 6px">FERRAGUDO BAY SALES</span>
 <a href="mailto:info@ferragudobay.com" style="color: #F4EEEA; text-decoration: none; font-size: 15px">info@ferragudobay.com</a>
 <span style="font-size: 15px">[+351 PHONE]</span>
-<a href="contact.html" style="color: #F4EEEA; text-decoration: none; font-size: 15px">Contact page →</a>
+<span style="font-size: 15px">WhatsApp [+351]</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 11px; letter-spacing: 0.25em; color: #D17A54">SALES</span>
-<span style="font-size: 15px; line-height: 1.6">Rising Stone Portugal<br>Av. Guanaré<br>8500-502 Portimão</span>
+<span style="font-size: 11px; letter-spacing: 0.25em; color: #D17A54; padding-bottom: 6px">SALES OFFICE</span>
+<span style="font-size: 15px; line-height: 1.6">Rising Stone Group<br>Av. Guanaré<br>8500-502 Portimão</span>
+<span style="font-size: 13px; color: #B9AAA3">Visits by appointment</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 11px; letter-spacing: 0.25em; color: #D17A54">FOLLOW</span>
-<a href="#" style="display: inline-flex; align-items: center; gap: 10px; color: #F4EEEA; text-decoration: none; font-size: 15px"><svg width="20" height="20" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M128,84a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,84Zm0,80a36,36,0,1,1,36-36A36,36,0,0,1,128,164ZM176,28H80A52.06,52.06,0,0,0,28,80v96a52.06,52.06,0,0,0,52,52h96a52.06,52.06,0,0,0,52-52V80A52.06,52.06,0,0,0,176,28Zm44,148a44.05,44.05,0,0,1-44,44H80a44.05,44.05,0,0,1-44-44V80A44.05,44.05,0,0,1,80,36h96a44.05,44.05,0,0,1,44,44ZM188,76a8,8,0,1,1-8-8A8,8,0,0,1,188,76Z"></path></svg>@ferragudobay</a>
+<span style="font-size: 11px; letter-spacing: 0.25em; color: #D17A54; padding-bottom: 6px">FOLLOW</span>
+<a href="https://www.instagram.com/ferragudobay/" style="display: inline-flex; align-items: center; gap: 10px; color: #F4EEEA; text-decoration: none; font-size: 15px"><svg width="20" height="20" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M128,84a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,84Zm0,80a36,36,0,1,1,36-36A36,36,0,0,1,128,164ZM176,28H80A52.06,52.06,0,0,0,28,80v96a52.06,52.06,0,0,0,52,52h96a52.06,52.06,0,0,0,52-52V80A52.06,52.06,0,0,0,176,28Zm44,148a44.05,44.05,0,0,1-44,44H80a44.05,44.05,0,0,1-44-44V80A44.05,44.05,0,0,1,80,36h96a44.05,44.05,0,0,1,44,44ZM188,76a8,8,0,1,1-8-8A8,8,0,0,1,188,76Z"></path></svg>@ferragudobay</a>
 </div>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; border-top: 1px solid rgba(244,238,234,0.15); font-size: 12px; color: #B9AAA3">
-<span>© 2026 Ferragudo Bay · A Rising Stone development · Ferragudo · Algarve · Portugal</span>
-<span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="#" style="color: #B9AAA3">Privacy Policy</a><a href="#" style="color: #B9AAA3">Cookie Policy</a><a href="#" style="color: #B9AAA3">Terms</a><span>Designed by BASE 1</span></span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; padding: 32px 0; border-top: 1px solid rgba(244,238,234,0.15); border-bottom: 1px solid rgba(244,238,234,0.15)">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 10px; letter-spacing: 0.25em; color: #B9AAA3">A DEVELOPMENT BY</span>
+<span class="rs-lockup" style="color: #F4EEEA"><span class="rs-logo" style="width: 150px"></span><span class="rs-group">GROUP</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
+<span style="font-size: 10px; letter-spacing: 0.25em; color: #B9AAA3">OUR DEVELOPMENTS</span>
+<a href="index.html" style="font-family: Recia, Georgia, serif; font-size: 16px; letter-spacing: 0.14em; color: #F4EEEA; text-decoration: none">FERRAGUDO BAY</a>
+<span aria-hidden="true" style="width: 1px; height: 18px; background: rgba(244,238,234,0.3)"></span>
+<a href="#" style="font-family: Recia, Georgia, serif; font-size: 16px; letter-spacing: 0.14em; color: #F4EEEA; text-decoration: none">FERRAGUDO HILLS ↗</a>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 12px; color: #B9AAA3">
+<span>© 2026 Ferragudo Bay · Rising Stone Group · Ferragudo, Algarve, Portugal</span>
+<span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="#" style="color: #B9AAA3">Privacy Policy</a><a href="#" style="color: #B9AAA3">Cookie Policy</a><a href="#" style="color: #B9AAA3">Terms</a><a href="#" style="color: #B9AAA3">Complaints Book</a><span>Designed by BASE 1</span></span>
 <span style="flex-basis: 100%; font-size: 11px; color: #8E7F78">Images are 3D renders and illustrative. Information is indicative, non-contractual and subject to change.</span>
 </div>
 
@@ -327,10 +491,12 @@ body{margin:0}
 </template>
 <script src="assets/dc-lite.js"></script>
 <script>
-DCLite.defaults({"Fracao": {"code": "U"}, "Header": {"active": "home"}});
-DCLite.define("Fracao", function (DCLogic) {
+DCLite.defaults({"Fracao2": {"code": "Q"}, "Header": {"active": "home"}});
+DCLite.define("Fracao2", function (DCLogic) {
 class Component extends DCLogic {
 renderVals() {
+var self = this;
+var st = this.state || {};
 var IMG = {
 aerea: 'assets/865fcdd092c72040262f2a4bb7230a87.jpg',
 comunidade: 'assets/3848aa03a69770ebe2f971212058845e.jpg',
@@ -350,6 +516,7 @@ AM: 'assets/9e90220a5244387c637146dbba5cba85.jpg'
 };
 var REF = { T1: 'AG', T2: 'U', T3: 'AM', T4: 'AM' };
 var ROOMS = {
+Q: [['Entrance & hall', 9.7], ['Lounge & study', 15.3], ['Living & dining', 54.7], ['Kitchen', 18.3], ['Storage & laundry', 6.0], ['Guest WC', 3.6], ['Storage', null], ['Bedroom', 20.6], ['Bathroom', 5.9], ['Bedroom', 25.3], ['Bathroom', 8.3], ['Bedroom', 15.1], ['Bathroom', 5.1], ['Dressing room', 7.0], ['Bedroom', 25.7], ['Bathroom', 4.7], ['Balcony', 34.1], ['Balcony', 4.4], ['Balcony', 7.2], ['Rooftop terrace', 208.8]],
 AG: [['Living & dining', 37.1], ['Kitchen', 7.1], ['Bedroom', 16.6], ['Dressing room', 8.6], ['Bathroom', 8.3], ['Guest WC', 2.8], ['Entrance & hall', 7.4], ['Storage & laundry', 3.5], ['Balcony', 20.9], ['Balcony', 11.2], ['Private garden', 78.5]],
 U: [['Living & dining', 38.8], ['Kitchen', 12.2], ['Bedroom', 20.0], ['Bedroom', 20.0], ['Bathroom', 5.9], ['Bathroom', 5.9], ['Guest WC', 4.0], ['Entrance hall', 5.9], ['Hall', 4.9], ['Storage & laundry', 5.2], ['Balcony', 13.5], ['Balcony', 3.1], ['Balcony', 3.1], ['Rooftop terrace', 128.6]],
 AM: [['Living & dining', 42.9], ['Kitchen', 16.4], ['Bedroom', 26.2], ['Bedroom', 19.8], ['Bedroom', 17.6], ['Dressing room', 6.3], ['Bathroom', 8.3], ['Bathroom', 8.3], ['Bathroom', 4.2], ['Guest WC', 4.2], ['Entrance hall', 4.5], ['Hall', 10.2], ['Storage & laundry', 3.8], ['Balcony', 14.9], ['Balcony', 5.2], ['Balcony', 4.8], ['Rooftop terrace', 149.4]]
@@ -416,7 +583,7 @@ var next = DATA[(i + 1) % DATA.length][0];
 var outLabel = ph ? 'Private rooftop' : 'Private garden';
 var outVal = out ? fmt(out) : '—';
 var refCode = REF[t];
-var rooms = (ROOMS[code] || []).map(function (r) { return { n: r[0], a: fmt(r[1]) }; });
+var rooms = (ROOMS[code] || []).map(function (r) { return { n: r[0], a: r[1] == null ? '—' : fmt(r[1]) }; });
 var markerBase = 'position: absolute; width: 58px; height: 58px; transform: translate(-50%, -50%); border-radius: 50%; border: 4px solid #D17A54; background: rgba(209,122,84,0.22); box-shadow: 0 0 0 6px rgba(209,122,84,0.25); ';
 var intro = ph
 ? 'A ' + bedsAdj + ' penthouse on level 2, with balconies and a private rooftop with jacuzzi, outdoor kitchen and pergola, overlooking the Arade.'
@@ -441,7 +608,152 @@ specs.push(['Status', '[Available / Reserved / Sold]']);
 var gallery = ph
 ? [{ src: IMG.rtNoite, cap: 'Rooftop at dusk' }, { src: IMG.sala, cap: 'Living room' }, { src: IMG.cozinha, cap: 'Kitchen and dining room' }, { src: IMG.aerea, cap: 'Overlooking Ferragudo and the Arade' }]
 : [{ src: IMG.sala, cap: 'Living room' }, { src: IMG.cozinha, cap: 'Kitchen and dining room' }, { src: IMG.comunidade, cap: 'The community and the old factory chimney' }, { src: IMG.aerea, cap: 'Overlooking Ferragudo and the Arade' }];
+
+var IC = {
+bed: 'M216,76H28V48a4,4,0,0,0-8,0V208a4,4,0,0,0,8,0V172H244v36a4,4,0,0,0,8,0V112A36,36,0,0,0,216,76ZM28,84h80v80H28Zm88,80V84H216a28,28,0,0,1,28,28v52Z',
+bath: 'M240,100H204V96a4,4,0,0,0-4-4H136a4,4,0,0,0-4,4v4H60V52A16,16,0,0,1,76,36,16.49,16.49,0,0,1,92.08,48.8a4,4,0,1,0,7.84-1.6A24.32,24.32,0,0,0,76,28,24,24,0,0,0,52,52v48H16a4,4,0,0,0-4,4v40a52.06,52.06,0,0,0,52,52h4v20a4,4,0,0,0,8,0V196H180v20a4,4,0,0,0,8,0V196h4a52.06,52.06,0,0,0,52-52V104A4,4,0,0,0,240,100Zm-100,0h56v40H140Zm96,44a44.05,44.05,0,0,1-44,44H64a44.05,44.05,0,0,1-44-44V108H132v36a4,4,0,0,0,4,4h64a4,4,0,0,0,4-4V108h32Z',
+area: 'M232.49,76.2,179.8,23.51a12,12,0,0,0-17,0L23.51,162.83a12,12,0,0,0,0,17L76.2,232.49a12,12,0,0,0,17,0L232.49,93.17A12,12,0,0,0,232.49,76.2Zm-5.66,11.31L87.51,226.83a4,4,0,0,1-5.65,0L29.17,174.14a4,4,0,0,1,0-5.65L64,133.66l29.17,29.17a4,4,0,1,0,5.66-5.66L69.65,128,96,101.66l29.17,29.17a4,4,0,0,0,5.66-5.66L101.65,96,128,69.66l29.17,29.17a4,4,0,1,0,5.66-5.66L133.66,64l34.83-34.83a4,4,0,0,1,5.65,0l52.69,52.69A4,4,0,0,1,226.83,87.51Z',
+sun: 'M124,40V16a4,4,0,0,1,8,0V40a4,4,0,0,1-8,0Zm64,88a60,60,0,1,1-60-60A60.07,60.07,0,0,1,188,128Zm-8,0a52,52,0,1,0-52,52A52.06,52.06,0,0,0,180,128ZM61.17,66.83a4,4,0,0,0,5.66-5.66l-16-16a4,4,0,0,0-5.66,5.66Zm0,122.34-16,16a4,4,0,0,0,5.66,5.66l16-16a4,4,0,0,0-5.66-5.66ZM192,68a4,4,0,0,0,2.83-1.17l16-16a4,4,0,1,0-5.66-5.66l-16,16A4,4,0,0,0,192,68Zm2.83,121.17a4,4,0,0,0-5.66,5.66l16,16a4,4,0,0,0,5.66-5.66ZM40,124H16a4,4,0,0,0,0,8H40a4,4,0,0,0,0-8Zm88,88a4,4,0,0,0-4,4v24a4,4,0,0,0,8,0V216A4,4,0,0,0,128,212Zm112-88H216a4,4,0,0,0,0,8h24a4,4,0,0,0,0-8Z',
+leaf: 'M243.63,48.12a4,4,0,0,0-3.76-3.75c-50.25-3-90.44,12.1-107.52,40.29-11.64,19.22-11.17,41.92,1.24,64.21a67.33,67.33,0,0,0-16.65,34.41L93.45,159.79c8.63-16,8.81-32.33.42-46.19C81.45,93.09,52.35,82.13,16,84.26A4,4,0,0,0,12.26,88c-2.13,36.33,8.83,65.43,29.34,77.85a41.82,41.82,0,0,0,21.88,6.18,51.29,51.29,0,0,0,24.31-6.6L116,193.67c0,.28,0,.56,0,.84V224a4,4,0,0,0,8,0V194.51a59.57,59.57,0,0,1,15.29-40c11.49,6.36,23.07,9.56,34.24,9.56a57,57,0,0,0,29.81-8.41C231.52,138.57,246.59,98.38,243.63,48.12ZM45.74,159C28.47,148.56,19,123.69,20.08,92.08c31.61-1.09,56.48,8.39,67,25.66,6.48,10.71,6.59,23.37.46,36.09L58.82,125.17a4,4,0,0,0-5.65,5.65l28.67,28.67C69.11,165.62,56.45,165.51,45.74,159ZM199.19,148.8c-16.05,9.72-35.09,9.59-54.08-.25l57.72-57.73a4,4,0,0,0-5.65-5.66l-57.73,57.73c-9.84-19-10-38-.25-54.08,15.11-25,51.08-38.53,96.63-36.64C237.73,97.72,224.15,133.69,199.19,148.8Z',
+balcony: 'M232,220H204V40a12,12,0,0,0-12-12H64A12,12,0,0,0,52,40V220H24a4,4,0,0,0,0,8H232a4,4,0,0,0,0-8ZM196,40V220H172V36h20A4,4,0,0,1,196,40ZM60,40a4,4,0,0,1,4-4H164V220H60Zm80,92a8,8,0,1,1-8-8A8,8,0,0,1,140,132Z',
+jacuzzi: 'M219.08,179.84a4,4,0,0,1-.53,5.63C203.56,197.9,188.9,204,173.93,204a54.84,54.84,0,0,1-6.12-.34c-15-1.65-28.6-9-41.72-16.14-25.52-13.86-49.62-27-83.54,1.18a4,4,0,0,1-5.1-6.16c17-14.12,33.62-20.08,50.74-18.19,15,1.64,28.6,9,41.72,16.14,25.52,13.86,49.62,26.94,83.54-1.18A4,4,0,0,1,219.08,179.84Zm-5.63-56.53c-33.92,28.12-58,15-83.54,1.17-13.12-7.12-26.69-14.49-41.72-16.14-17.12-1.88-33.72,4.07-50.74,18.19a4,4,0,1,0,5.1,6.16c33.92-28.12,58-15,83.54-1.17,13.12,7.12,26.69,14.49,41.72,16.14a57.34,57.34,0,0,0,6.12.34c15,0,29.63-6.1,44.62-18.53a4,4,0,1,0-5.1-6.16ZM42.55,76.69c33.92-28.13,58-15,83.54-1.18,13.12,7.13,26.69,14.5,41.72,16.14a54.84,54.84,0,0,0,6.12.34c15,0,29.63-6.1,44.62-18.53a4,4,0,1,0-5.1-6.16c-33.92,28.13-58,15-83.54,1.18C116.79,61.35,103.22,54,88.19,52.34c-17.12-1.88-33.72,4.07-50.74,18.19a4,4,0,1,0,5.1,6.16Z',
+grill: 'M92,48V16a4,4,0,0,1,8,0V48a4,4,0,0,1-8,0Zm36,4a4,4,0,0,0,4-4V16a4,4,0,0,0-8,0V48A4,4,0,0,0,128,52Zm32,0a4,4,0,0,0,4-4V16a4,4,0,0,0-8,0V48A4,4,0,0,0,160,52Zm90.4,47.2L220,122v62a28,28,0,0,1-28,28H64a28,28,0,0,1-28-28V122L5.6,99.2a4,4,0,0,1,4.8-6.4L36,112V80a4,4,0,0,1,4-4H216a4,4,0,0,1,4,4v32l25.6-19.2a4,4,0,1,1,4.8,6.4ZM212,84H44V184a20,20,0,0,0,20,20H192a20,20,0,0,0,20-20Z',
+pergola: 'M236,127A108.44,108.44,0,0,0,54.46,56.69,107.53,107.53,0,0,0,20,127a12,12,0,0,0,12,13h92v60a28,28,0,0,0,56,0,4,4,0,0,0-8,0,20,20,0,0,1-40,0V140h92a12,12,0,0,0,12-13Zm-9,3.74a4,4,0,0,1-3,1.3H32a4,4,0,0,1-4-4.38,100.43,100.43,0,0,1,168.1-65,99.53,99.53,0,0,1,31.88,65A4,4,0,0,1,226.93,130.7Z',
+hanger: 'M239.18,174.4,134.67,96l27.72-20.8A4,4,0,0,0,164,72a36,36,0,1,0-72,0,4,4,0,0,0,8,0,28,28,0,0,1,55.92-2l-30.26,22.7-.14.1L16.82,174.4A12,12,0,0,0,24,196H232a12,12,0,0,0,7.2-21.6Zm-3.41,10.87A3.88,3.88,0,0,1,232,188H24a4,4,0,0,1-2.4-7.2L128,101l106.38,79.8A3.88,3.88,0,0,1,235.77,185.27Z',
+wc: 'M116,64a4,4,0,0,1-4,4H96a4,4,0,0,1,0-8h16A4,4,0,0,1,116,64Zm52,130.86,3.92,27.44A12,12,0,0,1,160,236H96a12,12,0,0,1-11.88-13.7L88,194.86A92.11,92.11,0,0,1,36,112a4,4,0,0,1,4-4H60V40A12,12,0,0,1,72,28H184a12,12,0,0,1,12,12v68h20a4,4,0,0,1,4,4A92.11,92.11,0,0,1,168,194.86ZM68,108H188V40a4,4,0,0,0-4-4H72a4,4,0,0,0-4,4Zm92.34,90.13a92,92,0,0,1-64.68,0L92,223.43a4,4,0,0,0,.94,3.19A3.93,3.93,0,0,0,96,228h64a3.93,3.93,0,0,0,3-1.38,4,4,0,0,0,.94-3.19ZM211.91,116H44.09a84,84,0,0,0,167.82,0Z',
+snow: 'M219.88,151.05a4,4,0,0,1-2.93,4.83l-28.6,7L195.86,191a4,4,0,0,1-2.83,4.9,3.65,3.65,0,0,1-1,.14,4,4,0,0,1-3.86-3L180,162.64l-48-27.71v55.41l22.83,22.83a4,4,0,0,1-5.66,5.66L128,197.66l-21.17,21.17a4,4,0,0,1-5.66-5.66L124,190.34V134.93L76,162.64,67.86,193A4,4,0,0,1,64,196a3.65,3.65,0,0,1-1-.14,4,4,0,0,1-2.83-4.9l7.51-28.05-28.6-7A4,4,0,1,1,41,148.12l31,7.61L120,128,72,100.27l-31,7.61a4.07,4.07,0,0,1-1,.12,4,4,0,0,1-1-7.88l28.6-7L60.14,65A4,4,0,0,1,67.86,63L76,93.36l48,27.71V65.66L101.17,42.83a4,4,0,0,1,5.66-5.66L128,58.34l21.17-21.17a4,4,0,1,1,5.66,5.66L132,65.66v55.41l48-27.71L188.14,63A4,4,0,0,1,195.86,65l-7.51,28.05,28.6,7A4,4,0,0,1,216,108a4.07,4.07,0,0,1-1-.12l-31-7.61L136,128l48,27.73,31-7.61A4,4,0,0,1,219.88,151.05Z',
+heat: 'M124,156.29V48a4,4,0,0,0-8,0V156.29a28,28,0,1,0,8,0ZM120,204a20,20,0,1,1,20-20A20,20,0,0,1,120,204Zm36-68V48a36,36,0,0,0-72,0v88a60,60,0,1,0,72,0ZM120,236a52,52,0,0,1-29.71-94.68A4,4,0,0,0,92,138V48a28,28,0,0,1,56,0v90a4,4,0,0,0,1.71,3.28A52,52,0,0,1,120,236ZM180.65,78.59a4,4,0,0,1,1.17-5.54c13.24-8.63,23.07-4.43,31.75-.73,8.15,3.48,14.58,6.22,24.25-.07a4,4,0,1,1,4.36,6.7C236.43,82.7,231.32,84,226.67,84c-6.06,0-11.33-2.25-16.24-4.34-8.15-3.47-14.58-6.22-24.25.07A4,4,0,0,1,180.65,78.59Zm62.7,26.82a4,4,0,0,1-1.17,5.54c-5.75,3.75-10.86,5.07-15.51,5.07-6.06,0-11.33-2.25-16.24-4.34-8.15-3.47-14.58-6.22-24.25.07a4,4,0,1,1-4.36-6.7c13.24-8.63,23.07-4.43,31.75-.73,8.15,3.48,14.58,6.22,24.25-.07A4,4,0,0,1,243.35,105.41Z',
+kitchen: 'M208,36H48A12,12,0,0,0,36,48V208a12,12,0,0,0,12,12H208a12,12,0,0,0,12-12V48A12,12,0,0,0,208,36Zm4,172a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V48a4,4,0,0,1,4-4H208a4,4,0,0,1,4,4ZM76,76a8,8,0,1,1,8,8A8,8,0,0,1,76,76Zm44,0a8,8,0,1,1,8,8A8,8,0,0,1,120,76Zm44,0a8,8,0,1,1,8,8A8,8,0,0,1,164,76Zm20,32H72a4,4,0,0,0-4,4v72a4,4,0,0,0,4,4H184a4,4,0,0,0,4-4V112A4,4,0,0,0,184,108Zm-4,72H76V116H180Z',
+box: 'M221.76,69.66l-88-48.18a12,12,0,0,0-11.52,0l-88,48.18A12,12,0,0,0,28,80.18v95.64a12,12,0,0,0,6.24,10.52l88,48.18a11.95,11.95,0,0,0,11.52,0l88-48.18A12,12,0,0,0,228,175.82V80.18A12,12,0,0,0,221.76,69.66ZM126.08,28.5a3.94,3.94,0,0,1,3.84,0L216.67,76,178.5,96.89a4,4,0,0,0-.58-.4l-88-48.18Zm1.92,96L39.33,76,81.56,52.87l88.67,48.54Zm-89.92,54.8a4,4,0,0,1-2.08-3.5V83.29l88,48.16v94.91Zm179.84,0h0l-85.92,47V131.45l40-21.89V152a4,4,0,0,0,8,0V105.18l40-21.89v92.53A4,4,0,0,1,217.92,179.32Z',
+parking: 'M240,196H228V98.67a12,12,0,0,0-5.34-10L134.66,30a12,12,0,0,0-13.32,0l-88,58.67a12,12,0,0,0-5.34,10V196H16a4,4,0,0,0,0,8H240a4,4,0,0,0,0-8ZM36,98.67a4,4,0,0,1,1.78-3.33l88-58.66a4,4,0,0,1,4.44,0l88,58.66A4,4,0,0,1,220,98.67V196H188V136a4,4,0,0,0-4-4H72a4,4,0,0,0-4,4v60H36ZM180,140v24H132V140Zm-56,24H76V140h48Zm-48,8h48v24H76Zm56,0h48v24H132Z',
+lift: 'M208,36H48A12,12,0,0,0,36,48V208a12,12,0,0,0,12,12H208a12,12,0,0,0,12-12V48A12,12,0,0,0,208,36Zm-28,72V212H132V108ZM124,212H76V108h48Zm88-4a4,4,0,0,1-4,4H188V104a4,4,0,0,0-4-4H72a4,4,0,0,0-4,4V212H48a4,4,0,0,1-4-4V48a4,4,0,0,1,4-4H208a4,4,0,0,1,4,4ZM148,72a4,4,0,0,1-4,4H112a4,4,0,0,1,0-8h32A4,4,0,0,1,148,72Z',
+pool: 'M88,145.39a4,4,0,0,0,4-4V124h72v19.29a4,4,0,0,0,8,0V32a4,4,0,0,0-8,0V52H92V32a4,4,0,0,0-8,0V141.39A4,4,0,0,0,88,145.39ZM92,116V92h72v24Zm72-56V84H92V60ZM28,168a4,4,0,0,1,4-4c13.21,0,20.12,4.61,26.22,8.67,5.9,3.93,11,7.33,21.78,7.33s15.88-3.4,21.78-7.33c6.09-4.06,13-8.67,26.21-8.67s20.13,4.61,26.22,8.67c5.9,3.93,11,7.33,21.79,7.33s15.88-3.4,21.78-7.33c6.1-4.06,13-8.67,26.22-8.67a4,4,0,0,1,0,8c-10.79,0-15.88,3.4-21.78,7.33-6.1,4.06-13,8.67-26.22,8.67s-20.13-4.61-26.22-8.67c-5.9-3.93-11-7.33-21.79-7.33s-15.88,3.4-21.78,7.33c-6.09,4.06-13,8.67-26.21,8.67s-20.12-4.61-26.22-8.67C47.88,175.4,42.79,172,32,172A4,4,0,0,1,28,168Zm200,40a4,4,0,0,1-4,4c-10.79,0-15.88,3.4-21.78,7.33-6.1,4.06-13,8.67-26.22,8.67s-20.13-4.61-26.22-8.67c-5.9-3.93-11-7.33-21.79-7.33s-15.88,3.4-21.78,7.33c-6.09,4.06-13,8.67-26.21,8.67s-20.12-4.61-26.22-8.67C47.88,215.4,42.79,212,32,212a4,4,0,0,1,0-8c13.21,0,20.12,4.61,26.22,8.67,5.9,3.93,11,7.33,21.78,7.33s15.88-3.4,21.78-7.33c6.09-4.06,13-8.67,26.21-8.67s20.13,4.61,26.22,8.67c5.9,3.93,11,7.33,21.79,7.33s15.88-3.4,21.78-7.33c6.1-4.06,13-8.67,26.22-8.67A4,4,0,0,1,228,208Z',
+lock: 'M208,84H172V56a44,44,0,0,0-88,0V84H48A12,12,0,0,0,36,96V208a12,12,0,0,0,12,12H208a12,12,0,0,0,12-12V96A12,12,0,0,0,208,84ZM92,56a36,36,0,0,1,72,0V84H92ZM212,208a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V96a4,4,0,0,1,4-4H208a4,4,0,0,1,4,4Z',
+gym: 'M248,124H236V88a12,12,0,0,0-12-12H204V64a12,12,0,0,0-12-12H168a12,12,0,0,0-12,12v60H100V64A12,12,0,0,0,88,52H64A12,12,0,0,0,52,64V76H32A12,12,0,0,0,20,88v36H8a4,4,0,0,0,0,8H20v36a12,12,0,0,0,12,12H52v12a12,12,0,0,0,12,12H88a12,12,0,0,0,12-12V132h56v60a12,12,0,0,0,12,12h24a12,12,0,0,0,12-12V180h20a12,12,0,0,0,12-12V132h12a4,4,0,0,0,0-8ZM32,172a4,4,0,0,1-4-4V88a4,4,0,0,1,4-4H52v88Zm60,20a4,4,0,0,1-4,4H64a4,4,0,0,1-4-4V64a4,4,0,0,1,4-4H88a4,4,0,0,1,4,4Zm104,0a4,4,0,0,1-4,4H168a4,4,0,0,1-4-4V64a4,4,0,0,1,4-4h24a4,4,0,0,1,4,4Zm32-24a4,4,0,0,1-4,4H204V84h20a4,4,0,0,1,4,4Z',
+laptop: 'M232,172H220V72a20,20,0,0,0-20-20H56A20,20,0,0,0,36,72V172H24a4,4,0,0,0-4,4v16a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V176A4,4,0,0,0,232,172ZM44,72A12,12,0,0,1,56,60H200a12,12,0,0,1,12,12V172H44ZM228,192a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V180H228ZM148,88a4,4,0,0,1-4,4H112a4,4,0,0,1,0-8h32A4,4,0,0,1,148,88Z',
+diamond: 'M243,101.37l-56-64A4,4,0,0,0,184,36H72a4,4,0,0,0-3,1.37l-56,64a4,4,0,0,0,.09,5.36l112,120a4,4,0,0,0,5.84,0l112-120A4,4,0,0,0,243,101.37ZM77.29,108l39.07,97.66L25.2,108Zm92.8,0L128,213.23,85.91,108ZM88,100l40-53.33L168,100Zm90.71,8H230.8l-91.16,97.66Zm52.47-8H178L136,44h46.18ZM73.82,44H120L78,100H24.82Z',
+compass: 'M128,28A100,100,0,1,0,228,128,100.11,100.11,0,0,0,128,28Zm0,192a92,92,0,1,1,92-92A92.1,92.1,0,0,1,128,220ZM174.21,76.42l-64,32a4.08,4.08,0,0,0-1.79,1.79l-32,64A4,4,0,0,0,80,180a4.05,4.05,0,0,0,1.79-.42l64-32a4.08,4.08,0,0,0,1.79-1.79l32-64a4,4,0,0,0-5.37-5.37ZM141,141l-52.08,26L115,115l52.08-26Z',
+eye: 'M243.66,126.38c-.34-.76-8.52-18.89-26.83-37.2C199.87,72.22,170.7,52,128,52S56.13,72.22,39.17,89.18c-18.31,18.31-26.49,36.44-26.83,37.2a4.08,4.08,0,0,0,0,3.25c.34.77,8.52,18.89,26.83,37.2,17,17,46.14,37.17,88.83,37.17s71.87-20.21,88.83-37.17c18.31-18.31,26.49-36.43,26.83-37.2A4.08,4.08,0,0,0,243.66,126.38Zm-32.7,35c-23.07,23-51,34.62-83,34.62s-59.89-11.65-83-34.62A135.71,135.71,0,0,1,20.44,128,135.69,135.69,0,0,1,45,94.62C68.11,71.65,96,60,128,60s59.89,11.65,83,34.62A135.79,135.79,0,0,1,235.56,128,135.71,135.71,0,0,1,211,161.38ZM128,84a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,84Zm0,80a36,36,0,1,1,36-36A36,36,0,0,1,128,164Z',
+sunset: 'M240,156H194.94A68,68,0,1,0,60,144a68.73,68.73,0,0,0,1.06,12H16a4,4,0,0,0,0,8H240a4,4,0,0,0,0-8ZM68,144a60,60,0,1,1,118.79,12H69.21A60.16,60.16,0,0,1,68,144Zm144,56a4,4,0,0,1-4,4H48a4,4,0,0,1,0-8H208A4,4,0,0,1,212,200ZM76.42,41.79a4,4,0,0,1,7.16-3.58l8,16a4,4,0,0,1-7.16,3.58Zm-56,52.42a4,4,0,0,1,5.37-1.79l16,8a4,4,0,0,1-3.58,7.16l-16-8A4,4,0,0,1,20.42,94.21Zm192,11.58a4,4,0,0,1,1.79-5.37l16-8a4,4,0,1,1,3.58,7.16l-16,8a4,4,0,0,1-5.37-1.79Zm-48-51.58,8-16a4,4,0,1,1,7.16,3.58l-8,16a4,4,0,0,1-7.16-3.58Z',
+stairs: 'M200,28H56A12,12,0,0,0,44,40V216a12,12,0,0,0,12,12H200a12,12,0,0,0,12-12V40A12,12,0,0,0,200,28ZM152,140h52v32H108V140Zm4-8V100h48v32ZM56,36H200a4,4,0,0,1,4,4V92H152a4,4,0,0,0-4,4v36H104a4,4,0,0,0-4,4v36H52V40A4,4,0,0,1,56,36ZM200,220H56a4,4,0,0,1-4-4V180H204v36A4,4,0,0,1,200,220Z'
+};
+var TBC = '◦';
+var rm = ROOMS[code] || [];
+var countRoom = function (n) { return rm.filter(function (r) { return r[0] === n; }).length; };
+var nBath = countRoom('Bathroom');
+var hasDress = countRoom('Dressing room') > 0;
+var hasWC = countRoom('Guest WC') > 0;
+var known = rm.length > 0;
+var bathTxt = nBath ? String(nBath) : '[x]';
+var kindUp = (ph ? 'PENTHOUSE' : (out ? 'GARDEN PROPERTY' : 'GROUND-FLOOR PROPERTY'));
+var keyStats = [
+{ label: 'BEDROOMS', value: String(beds), d: IC.bed },
+{ label: 'BATHROOMS', value: bathTxt, d: IC.bath },
+{ label: 'INTERIOR', value: fmt(int), d: IC.area },
+{ label: ph ? 'PRIVATE ROOFTOP' : (out ? 'PRIVATE GARDEN' : 'BALCONIES'), value: ph ? fmt(out) : (out ? fmt(out) : fmt(bal)), d: ph ? IC.sun : (out ? IC.leaf : IC.balcony) }
+].map(function (k, n) {
+var dark = n === 3;
+return { label: k.label, value: k.value, d: k.d, ic: dark ? '#D17A54' : '#A45F4C', lc: dark ? '#D17A54' : '#A45F4C', box: 'display: flex; align-items: center; gap: 14px; padding: 16px 18px; ' + (dark ? 'background: #261C19; color: #F4EEEA' : 'background: #F4EEEA') };
+});
+var it = function (d, label, value, conf) { return { d: d, label: label, value: value, tbc: conf ? '' : TBC }; };
+var groups = [
+{ title: 'BEDROOMS & BATHROOMS', items: [
+it(IC.bed, beds + (beds === 1 ? ' bedroom' : ' bedrooms'), beds > 1 ? 'Including the main suite' : 'Main suite', true),
+it(IC.bath, (nBath ? nBath : '[x]') + ' bathrooms', nBath ? 'Full bathrooms' : 'Number to confirm', known),
+it(IC.hanger, 'Dressing room', 'In the main suite', hasDress),
+it(IC.wc, 'Guest WC', 'Off the entrance hall', hasWC)
+].concat(countRoom('Lounge & study') ? [it(IC.laptop, 'Lounge & study', fmt(rm.filter(function (r) { return r[0] === 'Lounge & study'; })[0][1]), true)] : []) },
+{ title: 'OUTDOOR LIVING', items: (ph ? [
+it(IC.sun, 'Private rooftop terrace', fmt(out), true),
+it(IC.jacuzzi, 'Jacuzzi', 'On the rooftop', true),
+it(IC.grill, 'Outdoor kitchen', 'On the rooftop', true),
+it(IC.pergola, 'Timber-slat pergola', 'With planters', true),
+it(IC.balcony, 'Balconies', fmt(bal), true)
+] : [
+it(IC.leaf, out ? 'Private garden' : 'Courtyard access', out ? fmt(out) : 'Steps from the pool', true),
+it(IC.balcony, 'Balconies', fmt(bal), true),
+it(IC.pool, 'Heated pool', 'In the central courtyard', true)
+]) },
+{ title: 'COMFORT', items: [
+it(IC.snow, 'Air conditioning', 'Throughout', false),
+it(IC.heat, 'Underfloor heating', 'Bathrooms', false),
+it(IC.kitchen, 'Fully equipped kitchen', 'Integrated appliances', false),
+it(IC.box, 'Storage & laundry', 'Included', true)
+] },
+{ title: 'THE BUILDING', items: [
+it(IC.parking, 'Private underground parking', 'With storage', true),
+it(IC.lift, 'Lift access', ph ? 'To level 2 and rooftop' : 'From the car park', false),
+it(IC.lock, 'Gated community', 'Private and secure', true),
+it(IC.gym, 'Fitness centre & co-working', 'For residents', true),
+it(IC.diamond, 'Owners Club', 'Concierge & property management', true)
+] }
+];
+var views = ph ? [
+{ d: IC.compass, label: 'ORIENTATION', value: '[To confirm]' },
+{ d: IC.eye, label: 'VIEWS', value: 'Arade river & Portimão' },
+{ d: IC.sunset, label: 'SUNSET', value: 'From the rooftop' },
+{ d: IC.stairs, label: 'LEVEL', value: 'Level 2 + rooftop' }
+] : [
+{ d: IC.compass, label: 'ORIENTATION', value: '[To confirm]' },
+{ d: IC.eye, label: 'VIEWS', value: out ? 'Own garden & courtyard' : 'Courtyard & pool' },
+{ d: IC.leaf, label: 'OUTLOOK', value: 'Lavender-lined walkways' },
+{ d: IC.stairs, label: 'LEVEL', value: 'Ground floor' }
+];
+var MAIN = ph ? [
+[IMG.rtPergola, 'Private rooftop with pergola'], [IMG.rtNoite, 'The rooftop at dusk'], [IMG.sala, 'Living room'], [IMG.cozinha, 'Kitchen & dining'], [IMG.aerea, 'Overlooking Ferragudo and the Arade']
+] : [
+[IMG.jardim, out ? 'Private garden' : 'Terrace'], [IMG.sala, 'Living room'], [IMG.cozinha, 'Kitchen & dining'], [IMG.comunidade, 'The courtyard and the old chimney'], [IMG.aerea, 'Overlooking Ferragudo and the Arade']
+];
+var BEDS = [];
+for (var b = 1; b <= beds; b++) { BEDS.push(['', b === 1 ? 'Main suite' : 'Bedroom ' + b]); }
+var PHOTOS = {
+Q: {
+main: [
+['assets/d53ff65fc86e5397a1d8b76f83791aa4.jpg', 'Private rooftop at sunset, over the Arade'],
+['assets/455eb75a8c942898920ab3c17bd0b1de.jpg', 'Rooftop at dusk, with jacuzzi and fire pit'],
+['assets/031efbe67239d79413ec52bc002e1d49.jpg', 'Rooftop dining under the pergola'],
+['assets/5e18df6974360911802a95a2bbee6f13.jpg', 'Open-plan living and dining'],
+['assets/e7baf29c8a09eb02ef92ed161ab38b01.jpg', 'Living room opening onto the balcony'],
+['assets/eda8584ffccac8a43f915bc2292c560a.jpg', 'Living room and kitchen'],
+['assets/49f4c4b78bffc39513c2fd748b6b0a97.jpg', 'The heated pool in the courtyard'],
+['assets/1aa08aafca3dd7394f3d3a9d9c3f9468.jpg', 'The building, with gardens and rooftops', '50% 35%']
+],
+beds: { 1: ['assets/8e01bafd5bc2e554533ddb3b3f1864b9.jpg', 'Main suite, with river view'] }
+}
+};
+var PH_ = PHOTOS[code];
+if (PH_) {
+MAIN = PH_.main;
+BEDS = BEDS.map(function (x, n) { return PH_.beds[n + 1] || x; });
+}
+var tab = st.tab || 'main';
+var list = tab === 'beds' ? BEDS : MAIN;
+var idx = Math.min(st.idx || 0, list.length - 1);
+var go = function (d) { return function () { self.setState({ idx: (idx + d + list.length) % list.length }); }; };
+var curItem = list[idx];
+var tabStyle = function (on) { return 'display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 18px; border-radius: 6px; cursor: pointer; font-family: General Sans, sans-serif; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid #261C19; background: ' + (on ? '#261C19' : 'transparent') + '; color: ' + (on ? '#F4EEEA' : '#261C19'); };
+var SIMG = function (r) { return r[2] === 'P' ? IMG.rtPergola : (r[5] ? IMG.jardim : IMG.sala); };
+var sameT = DATA.filter(function (r) { return r[1] === t && r[0] !== code; });
+var others = DATA.filter(function (r) { return r[1] !== t && r[2] === row[2]; }).sort(function (a, b2) { return Math.abs(a[3] - int) - Math.abs(b2[3] - int); });
+var sim = sameT.sort(function (a, b2) { return (a[2] === row[2] ? 0 : 1) - (b2[2] === row[2] ? 0 : 1) || Math.abs(a[3] - int) - Math.abs(b2[3] - int); }).concat(others).slice(0, 3);
 return {
+kindUp: kindUp,
+keyStats: keyStats,
+groups: groups,
+views: views,
+viewsTitle: ph ? 'Views over the Arade' : 'Opening onto the courtyard',
+viewsText: ph ? 'From the private rooftop, the view opens over the Arade river towards Portimão, with the sun setting over the water. Exact orientation to be confirmed from the final plans.' : 'The property opens onto the landscaped courtyard, between lavender walkways and the heated pool. Exact orientation to be confirmed from the final plans.',
+orientation: '[TO CONFIRM]',
+sunX1: '100', sunY1: '170', sunX2: '30', sunY2: '100',
+tabs: [['main', 'Main pictures', MAIN.length], ['beds', 'Bedrooms', BEDS.length]].map(function (x) { return { label: x[1], count: x[2], on: tab === x[0], style: tabStyle(tab === x[0]), pick: function () { self.setState({ tab: x[0], idx: 0 }); } }; }),
+cur: { src: curItem[0], cap: curItem[1], hasImg: !!curItem[0], noImg: !curItem[0], imgStyle: 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ' + (curItem[2] || '50% 50%') },
+counter: (idx + 1) + ' / ' + list.length,
+prevImg: go(-1),
+nextImg: go(1),
+thumbs: list.map(function (x, n) { return { src: x[0], cap: x[1], short: x[1], hasImg: !!x[0], noImg: !x[0], pick: function () { self.setState({ idx: n }); }, style: 'position: relative; aspect-ratio: 4 / 3; padding: 0; border: none; border-radius: 6px; overflow: hidden; cursor: pointer; background: #EBE2DC; outline: 2px solid ' + (n === idx ? '#A45F4C' : 'transparent') + '; outline-offset: 2px; opacity: ' + (n === idx ? 1 : 0.7) }; }),
+planPdfName: 'Ferragudo-Bay-Property-' + code + '-plan.png',
+similarTitle: sameT.length ? 'More ' + bedsTxt + ' properties' : 'Other penthouses you may like',
+similar: sim.map(function (r) { var b3 = { T1: '1 bedroom', T2: '2 bedrooms', T3: '3 bedrooms', T4: '4 bedrooms' }[r[1]]; return { code: r[0], href: 'Fracao-' + r[0] + '.dc.html', img: SIMG(r), kind: r[2] === 'P' ? 'PENTHOUSE' : (r[5] ? 'GARDEN' : 'GROUND FLOOR'), beds: b3, int: fmt(r[3]), out: r[2] === 'P' ? 'Rooftop ' + fmt(r[5]) : (r[5] ? 'Garden ' + fmt(r[5]) : 'Balconies ' + fmt(r[4])) }; }),
 code: code,
 typeLabel: bedsTxt + ' · ' + kind,
 intro: intro,
@@ -493,13 +805,29 @@ var s = y > 24;
 if (!!(self.state && self.state.scrolled) !== s) self.setState({ scrolled: s });
 };
 window.addEventListener('scroll', this._onScroll, { passive: true, capture: true });
+this._onDocClick = function (e) {
+var a = e.target && e.target.closest ? e.target.closest('a[href$="#brochure"]') : null;
+if (!a) return;
+e.preventDefault();
+self.setState({ open: true });
+};
+document.addEventListener('click', this._onDocClick, true);
+this._onKey = function (e) { if (e.key === 'Escape' && self.state && self.state.open) self.setState({ open: false }); };
+document.addEventListener('keydown', this._onKey);
 this._onScroll();
 }
 componentWillUnmount() {
 window.removeEventListener('scroll', this._onScroll, { capture: true });
+document.removeEventListener('click', this._onDocClick, true);
+document.removeEventListener('keydown', this._onKey);
 }
 renderVals() {
 var self = this;
+var s = this.state || {};
+var picked = s.picked || {};
+var chip = function (label, on, pick) {
+return { label: label, pressed: on ? 'true' : 'false', pick: pick, style: 'min-height: 38px; padding: 0 14px; border-radius: 6px; cursor: pointer; font-family: General Sans, sans-serif; font-size: 13px; border: 1px solid ' + (on ? '#261C19' : 'rgba(38,28,25,0.3)') + '; background: ' + (on ? '#261C19' : 'transparent') + '; color: ' + (on ? '#F4EEEA' : '#261C19') };
+};
 var a = this.props.active || 'home';
 var L = [['story', 'The Story', 'the-story.html'], ['project', 'The Project', 'the-project.html'], ['residences', 'Properties', 'properties.html'], ['location', 'Location', 'location.html'], ['gallery', 'Gallery', 'gallery.html'], ['contact', 'Contact', 'contact.html']];
 return {
@@ -508,9 +836,34 @@ var on = l[0] === a;
 return { label: l[1], href: l[2], cls: on ? 'fbh-act' : '', style: 'text-decoration: none; padding: 6px 0; color: ' + (on ? '' : 'inherit') + '; border-bottom: 1px solid ' + (on ? 'currentColor' : 'transparent') };
 }),
 hcls: 'fbh' + (this.state && this.state.scrolled ? ' is-scrolled' : ''),
-isOpen: !!(this.state && this.state.open),
+isOpen: !!s.open,
 open: function () { self.setState({ open: true }); },
-close: function () { self.setState({ open: false }); }
+close: function () { self.setState({ open: false }); },
+backdrop: function (e) { if (e && e.target === e.currentTarget) self.setState({ open: false }); },
+sent: !!s.sent,
+notSent: !s.sent,
+thanksName: s.first ? ', ' + s.first : '',
+sentEmail: s.email || 'your inbox',
+roles: ['Private buyer', 'Investor', 'Real estate agent'].map(function (o) { return chip(o, s.role === o, function () { self.setState({ role: s.role === o ? null : o }); }); }),
+chips: ['1 bedroom', '2 bedrooms', '3 bedrooms', '4 bedrooms', 'Penthouse'].map(function (o) { return chip(o, !!picked[o], function () { var p = Object.assign({}, picked); p[o] = !p[o]; self.setState({ picked: p }); }); }),
+submit: function (e) {
+if (e && e.preventDefault) e.preventDefault();
+var f = e && e.target && e.target.elements;
+var lead = {
+first: f && f.first ? f.first.value.trim() : '',
+last: f && f.last ? f.last.value.trim() : '',
+email: f && f.email ? f.email.value.trim() : '',
+phone: f && f.phone ? f.phone.value.trim() : '',
+country: f && f.country ? f.country.value : '',
+role: s.role || '',
+interest: Object.keys(picked).filter(function (k) { return picked[k]; }),
+source: 'brochure',
+page: (typeof location !== 'undefined' ? location.pathname : ''),
+date: new Date().toISOString()
+};
+try { window.dispatchEvent(new CustomEvent('fb:lead', { detail: lead })); } catch (err) {}
+self.setState({ sent: true, first: lead.first, email: lead.email });
+}
 };
 }
 }
