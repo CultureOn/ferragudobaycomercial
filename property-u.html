@@ -169,7 +169,7 @@ body{margin:0}
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
 <span style="font-size: 12px; letter-spacing: 0.3em; color: #D17A54">LUXURY INTERIORS</span>
 <h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: clamp(32px, 4vw, 48px); line-height: 1.08">Designed to be felt.</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #CFC3BC">Natural light, warm textures and the Arade always in view. Three moments in the life of Property {{code}}.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #CFC3BC">Natural light, warm textures and the Arade always in view. A day in the life of Property {{code}}, from the kitchen to the rooftop.</p>
 </div>
 <div style="display: flex; align-items: center; gap: 10px">
 <span style="font-family: Recia, Georgia, serif; font-size: 18px; color: #CFC3BC; min-width: 64px">{{feelCounter}}</span>
@@ -716,11 +716,15 @@ var rooms = (ROOMS[code] || []).map(function (r) { return { n: r[0], a: r[1] == 
 var gated = code === 'Q';
 var FEEL = [
 ['LIVING', 'Light, all day long.', 'Open-plan living and dining, with tall glazing that brings the Arade into the room.', 'assets/8d260b7249aad16d6147ec32f85f77b0.mp4', 'assets/96a212ef634b894fef57e5616693943a.jpg', 'Living room with a couple, opening onto the balcony'],
+['KITCHEN & DINING', 'Made for long dinners.', 'Warm timber, a stone island and a table for the whole family, steps from the living room.', 'assets/3c36eb240f49c86ba2421d2c985cd8cc.mp4', 'assets/a6ecd704e04f366cc72e2c175facfe92.jpg', 'Kitchen, dining table and living room'],
+['THE ROOFTOP · MIDDAY', 'Sunday lunch, above it all.', 'Family and friends at the table under the pergola, with the river and Portimão on the horizon.', 'assets/071c29369ddf33a1c79ffd40bbd1dd2e.mp4', 'assets/915bf42f1910db8487cf6dd6daed0f0d.jpg', 'Family lunch under the pergola on the rooftop'],
 ['THE ROOFTOP · SUNSET', 'Golden hour, yours.', 'A private rooftop of over 200 m² to watch the sun go down over the river.', 'assets/ae6627ac00801ab130943860faf8ded4.mp4', 'assets/d327afa80a7fe888ab920c4c72b1a7fd.jpg', 'Friends on the rooftop lounge at sunset'],
-['THE ROOFTOP · NIGHT', 'Evenings by the fire.', 'Jacuzzi, fire pit and outdoor dining under the Algarve sky.', 'assets/eea5014445fc78a56e77bf36486039ea.mp4', 'assets/68959a8e8e0293200ff89f084a3cd948.jpg', 'The rooftop at dusk, with jacuzzi and fire pit']
+['THE ROOFTOP · NIGHT', 'Evenings by the fire.', 'Jacuzzi, fire pit and outdoor dining under the Algarve sky.', 'assets/eea5014445fc78a56e77bf36486039ea.mp4', 'assets/68959a8e8e0293200ff89f084a3cd948.jpg', 'The rooftop at dusk, with jacuzzi and fire pit'],
+['THE COMMUNITY · POOL', 'A heated pool, all year.', 'The central courtyard pool, framed by terracotta façades and sun loungers.', 'assets/5ccf113fcc256b4352fed3eeee17c45f.mp4', 'assets/5fa74311c2246f58a50aeefe97e1d948.jpg', 'Residents swimming in the courtyard pool'],
+['THE COMMUNITY · FITNESS', 'Energy, on your doorstep.', 'A light-filled fitness centre for residents, opening onto the gardens.', 'assets/f82fd20ec0b769dac0b02fa82cf9a58f.mp4', 'assets/63ca95ec35b0278a5cf675da17467bac.jpg', 'Residents training in the fitness centre']
 ];
 var goFeel = function (n) {
-n = (n + 3) % 3;
+n = (n + FEEL.length) % FEEL.length;
 var tr = typeof document !== 'undefined' && document.getElementById('fq-feel-track');
 if (tr) { var c = tr.children[n]; if (c) tr.scrollTo({ left: c.offsetLeft - tr.offsetLeft - (tr.clientWidth * 0.05), behavior: 'smooth' }); }
 self.setState({ feel: n });
@@ -921,7 +925,7 @@ noPlan: !gated && !PLAN[code],
 noPlanOpen: !gated && !PLAN[code],
 gated: gated,
 showFeel: code === 'Q',
-feelCounter: ('0' + ((this.state && this.state.feel || 0) + 1)) + ' / 03',
+feelCounter: ('0' + ((this.state && this.state.feel || 0) + 1)) + ' / 0' + FEEL.length,
 feelPrev: function () { goFeel(((self.state && self.state.feel) || 0) - 1); },
 feelNext: function () { goFeel(((self.state && self.state.feel) || 0) + 1); },
 feel: FEEL.map(function (f, n) { return { n: '0' + (n + 1), label: f[0], title: f[1], text: f[2], src: f[3], poster: f[4], alt: f[5], cls: 'fq-feel' + (n === ((self.state && self.state.feel) || 0) ? ' is-on' : '') }; }),
