@@ -52,10 +52,10 @@ a.fq-btn[style*="#261C19"]:hover{background:#3A2C27!important}
 @media (max-width: 640px){.fq-plan{min-height:460px!important}}
 @media (prefers-reduced-motion: reduce){.fq-blur,.fq-btn{transition:none}}
 .fq-link{transition:color .25s ease,border-color .25s ease}.fq-link:hover{color:#A45F4C!important;border-color:#A45F4C!important}.fq-link .fq-arrow{transition:transform .25s ease}.fq-link:hover .fq-arrow{transform:translateX(4px)}
-.fq-track{scrollbar-width:none}.fq-track::-webkit-scrollbar{display:none}
+.fq-track::after{content:"";flex:0 0 max(0px, calc(100% - min(82%, 980px) - 24px))}.fq-track{scrollbar-width:none}.fq-track::-webkit-scrollbar{display:none}
 .fq-feel{opacity:.45;transform:scale(.97);transition:opacity .6s ease,transform .6s ease}.fq-feel.is-on{opacity:1;transform:none}
 .fq-nav{width:44px;height:44px;border-radius:6px;border:1px solid rgba(244,238,234,0.4);background:transparent;color:#F4EEEA;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .25s ease,border-color .25s ease}.fq-nav:hover{background:rgba(244,238,234,0.1);border-color:#F4EEEA}
-@media (max-width: 640px){.fq-track figure{flex-basis:88%!important;aspect-ratio:4/5!important}}
+@media (max-width: 640px){.fq-track figure{flex-basis:88%!important;aspect-ratio:4/5!important}.fq-track::after{flex-basis:max(0px, calc(12% - 24px))}}
 </style>
 <style>
 @font-face{font-family:"Recia";src:url("assets/c1a434865c74be167c97739b9eb11b25.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
@@ -605,24 +605,29 @@ if (!track) return;
 var vids = Array.prototype.slice.call(track.querySelectorAll('video'));
 vids.forEach(function (v) { v.muted = true; v.defaultMuted = true; v.playsInline = true; });
 var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+var inView = false;
+var current = function () {
+var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+var x = track.scrollLeft + pad, best = 0, bd = Infinity;
+for (var i = 0; i < track.children.length; i++) { var d = Math.abs(track.children[i].offsetLeft - track.children[0].offsetLeft + pad - x); if (d < bd) { bd = d; best = i; } }
+return best;
+};
+var sync = function () {
+var n = current();
+vids.forEach(function (v, i) { if (i === n && inView) play(v); else v.pause(); });
+if (!self.state || self.state.feel !== n) self.setState({ feel: n });
+};
+this._feelSync = sync;
+var raf = 0;
+this._onFeelScroll = function () { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; if (!self._feelLock) sync(); }); };
+track.addEventListener('scroll', this._onFeelScroll, { passive: true });
+this._feelTrack = track;
 if (typeof IntersectionObserver !== 'undefined') {
-this._fio = new IntersectionObserver(function (es) {
-es.forEach(function (e) {
-if (e.isIntersecting && e.intersectionRatio > 0.55) {
-play(e.target);
-var n = vids.indexOf(e.target);
-if (n >= 0 && (!self.state || self.state.feel !== n)) self.setState({ feel: n });
-} else { e.target.pause(); }
-});
-}, { root: track, threshold: [0, 0.55, 0.8] });
-vids.forEach(function (v) { self._fio.observe(v); });
-this._vis = new IntersectionObserver(function (es) {
-es.forEach(function (e) { if (!e.isIntersecting) vids.forEach(function (v) { v.pause(); }); else { var cur = vids[(self.state && self.state.feel) || 0]; if (cur) play(cur); } });
-}, { threshold: 0.2 });
+this._vis = new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; sync(); }); }, { threshold: 0.2 });
 this._vis.observe(track);
-} else { vids.forEach(play); }
+} else { inView = true; sync(); }
 }
-componentWillUnmount() { if (this._fio) this._fio.disconnect(); if (this._vis) this._vis.disconnect(); }
+componentWillUnmount() { if (this._vis) this._vis.disconnect(); if (this._feelTrack) this._feelTrack.removeEventListener('scroll', this._onFeelScroll); }
 renderVals() {
 var self = this;
 var st = this.state || {};
@@ -726,8 +731,13 @@ var FEEL = [
 var goFeel = function (n) {
 n = (n + FEEL.length) % FEEL.length;
 var tr = typeof document !== 'undefined' && document.getElementById('fq-feel-track');
-if (tr) { var c = tr.children[n]; if (c) tr.scrollTo({ left: c.offsetLeft - tr.offsetLeft - (tr.clientWidth * 0.05), behavior: 'smooth' }); }
+if (tr && tr.children[n]) { tr.scrollTo({ left: tr.children[n].offsetLeft - tr.children[0].offsetLeft, behavior: 'smooth' }); }
+self._feelLock = true;
+clearTimeout(self._feelT);
+self._feelT = setTimeout(function () { self._feelLock = false; if (self._feelSync) self._feelSync(); }, 700);
 self.setState({ feel: n });
+var vs = tr ? tr.querySelectorAll('video') : [];
+for (var i = 0; i < vs.length; i++) { if (i === n) { var p = vs[i].play(); if (p && p.catch) p.catch(function () {}); } else vs[i].pause(); }
 };
 var lockedRooms = [];
 var lockedTotal = 0;
