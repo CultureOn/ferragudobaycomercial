@@ -500,7 +500,7 @@ var self = this;
 var s = this.state || {};
 var dark = this.props.theme === 'dark';
 var cat = s.cat || 'all', sel = s.sel || 'home', sat = !!s.sat;
-var HOME = [-8.5222, 37.1268];
+var HOME = [-8.52225, 37.12950];
 var C = {
 beach: { label: 'Beaches', color: '#8099B7' },
 town: { label: 'Ferragudo & Portimão', color: '#D17A54' },
@@ -519,7 +519,7 @@ var off = 'display: inline-flex; align-items: center; gap: 8px; font-family: Gen
 var F = [['all', 'All', '#A45F4C'], ['beach', C.beach.label, C.beach.color], ['town', C.town.label, C.town.color], ['golf', C.golf.label, C.golf.color], ['f1', C.f1.label, C.f1.color]];
 var visible = P.filter(function (p) { return cat === 'all' || p[1] === cat; }).sort(function (a, b) { return a[2] - b[2]; });
 var selPin = P.find(function (p) { return p[0] === sel; });
-var ll = function (lon, lat) { return lat.toFixed(4) + ',' + lon.toFixed(4); };
+var ll = function (lon, lat) { return lat.toFixed(5) + "," + lon.toFixed(5); };
 var home = ll(HOME[0], HOME[1]);
 var tgt = selPin ? ll(selPin[3], selPin[4]) : home;
 var enc = encodeURIComponent;
