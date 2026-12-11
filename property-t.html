@@ -52,6 +52,10 @@ a.fq-btn[style*="#261C19"]:hover{background:#3A2C27!important}
 @media (max-width: 640px){.fq-plan{min-height:460px!important}}
 @media (prefers-reduced-motion: reduce){.fq-blur,.fq-btn{transition:none}}
 .fq-link{transition:color .25s ease,border-color .25s ease}.fq-link:hover{color:#A45F4C!important;border-color:#A45F4C!important}.fq-link .fq-arrow{transition:transform .25s ease}.fq-link:hover .fq-arrow{transform:translateX(4px)}
+.fq-track{scrollbar-width:none}.fq-track::-webkit-scrollbar{display:none}
+.fq-feel{opacity:.45;transform:scale(.97);transition:opacity .6s ease,transform .6s ease}.fq-feel.is-on{opacity:1;transform:none}
+.fq-nav{width:44px;height:44px;border-radius:6px;border:1px solid rgba(244,238,234,0.4);background:transparent;color:#F4EEEA;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .25s ease,border-color .25s ease}.fq-nav:hover{background:rgba(244,238,234,0.1);border-color:#F4EEEA}
+@media (max-width: 640px){.fq-track figure{flex-basis:88%!important;aspect-ratio:4/5!important}}
 </style>
 <style>
 @font-face{font-family:"Recia";src:url("assets/c1a434865c74be167c97739b9eb11b25.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
@@ -158,6 +162,43 @@ body{margin:0}
 </div>
 </div>
 </section>
+
+<sc-if value="{{showFeel}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Luxury interiors" style="background: #261C19; color: #F4EEEA; padding: 110px 0 100px; overflow: hidden">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 5%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+<span style="font-size: 12px; letter-spacing: 0.3em; color: #D17A54">LUXURY INTERIORS</span>
+<h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: clamp(32px, 4vw, 48px); line-height: 1.08">Designed to be felt.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #CFC3BC">Natural light, warm textures and the Arade always in view. Three moments in the life of Property {{code}}.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="font-family: Recia, Georgia, serif; font-size: 18px; color: #CFC3BC; min-width: 64px">{{feelCounter}}</span>
+<button type="button" onClick="{{feelPrev}}" aria-label="Previous" class="fq-nav"><svg width="20" height="20" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M162.83,205.17a4,4,0,0,1-5.66,5.66l-80-80a4,4,0,0,1,0-5.66l80-80a4,4,0,1,1,5.66,5.66L85.66,128Z"></path></svg></button>
+<button type="button" onClick="{{feelNext}}" aria-label="Next" class="fq-nav"><svg width="20" height="20" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M178.83,130.83l-80,80a4,4,0,0,1-5.66-5.66L170.34,128,93.17,50.83a4,4,0,0,1,5.66-5.66l80,80A4,4,0,0,1,178.83,130.83Z"></path></svg></button>
+</div>
+</div>
+<div id="fq-feel-track" class="fq-track" style="margin-top: 48px; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 5%; padding: 0 5% 8px; -webkit-overflow-scrolling: touch">
+<sc-for list="{{feel}}" as="f" hint-placeholder-count="3">
+<figure class="{{f.cls}}" style="margin: 0; flex: 0 0 min(82%, 980px); scroll-snap-align: start; position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #1A1311">
+<video src="{{f.src}}" poster="{{f.poster}}" muted loop playsinline preload="metadata" aria-label="{{f.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(38,28,25,0) 45%, rgba(38,28,25,0.78) 100%)"></div>
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<span style="display: flex; flex-direction: column; gap: 10px; max-width: 520px">
+<span style="font-size: 11px; letter-spacing: 0.25em; color: #E2A887">{{f.n}} · {{f.label}}</span>
+<span style="font-family: Recia, Georgia, serif; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.1">{{f.title}}</span>
+<span style="font-size: 15px; line-height: 1.6; color: #E4DAD4">{{f.text}}</span>
+</span>
+</figcaption>
+</figure>
+</sc-for>
+</div>
+<div style="max-width: 1240px; margin: 28px auto 0; padding: 0 5%; display: flex; gap: 10px">
+<sc-for list="{{feelDots}}" as="d" hint-placeholder-count="3">
+<button type="button" onClick="{{d.pick}}" aria-label="{{d.aria}}" style="{{d.style}}"></button>
+</sc-for>
+</div>
+</section>
+</sc-if>
 
 <section style="background: #213B4F; color: #F4EEEA; padding: 96px 5%">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
@@ -556,6 +597,32 @@ body{margin:0}
 DCLite.defaults({"Fracao2": {"code": "Q"}, "Header": {"active": "home"}});
 DCLite.define("Fracao2", function (DCLogic) {
 class Component extends DCLogic {
+componentDidMount() {
+if (typeof document === 'undefined') return;
+var self = this;
+var track = document.getElementById('fq-feel-track');
+if (!track) return;
+var vids = Array.prototype.slice.call(track.querySelectorAll('video'));
+vids.forEach(function (v) { v.muted = true; v.defaultMuted = true; v.playsInline = true; });
+var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+if (typeof IntersectionObserver !== 'undefined') {
+this._fio = new IntersectionObserver(function (es) {
+es.forEach(function (e) {
+if (e.isIntersecting && e.intersectionRatio > 0.55) {
+play(e.target);
+var n = vids.indexOf(e.target);
+if (n >= 0 && (!self.state || self.state.feel !== n)) self.setState({ feel: n });
+} else { e.target.pause(); }
+});
+}, { root: track, threshold: [0, 0.55, 0.8] });
+vids.forEach(function (v) { self._fio.observe(v); });
+this._vis = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (!e.isIntersecting) vids.forEach(function (v) { v.pause(); }); else { var cur = vids[(self.state && self.state.feel) || 0]; if (cur) play(cur); } });
+}, { threshold: 0.2 });
+this._vis.observe(track);
+} else { vids.forEach(play); }
+}
+componentWillUnmount() { if (this._fio) this._fio.disconnect(); if (this._vis) this._vis.disconnect(); }
 renderVals() {
 var self = this;
 var st = this.state || {};
@@ -647,6 +714,17 @@ var outVal = out ? fmt(out) : '—';
 var refCode = REF[t];
 var rooms = (ROOMS[code] || []).map(function (r) { return { n: r[0], a: r[1] == null ? '—' : fmt(r[1]) }; });
 var gated = code === 'Q';
+var FEEL = [
+['LIVING', 'Light, all day long.', 'Open-plan living and dining, with tall glazing that brings the Arade into the room.', 'assets/8d260b7249aad16d6147ec32f85f77b0.mp4', 'assets/96a212ef634b894fef57e5616693943a.jpg', 'Living room with a couple, opening onto the balcony'],
+['THE ROOFTOP · SUNSET', 'Golden hour, yours.', 'A private rooftop of over 200 m² to watch the sun go down over the river.', 'assets/ae6627ac00801ab130943860faf8ded4.mp4', 'assets/d327afa80a7fe888ab920c4c72b1a7fd.jpg', 'Friends on the rooftop lounge at sunset'],
+['THE ROOFTOP · NIGHT', 'Evenings by the fire.', 'Jacuzzi, fire pit and outdoor dining under the Algarve sky.', 'assets/eea5014445fc78a56e77bf36486039ea.mp4', 'assets/68959a8e8e0293200ff89f084a3cd948.jpg', 'The rooftop at dusk, with jacuzzi and fire pit']
+];
+var goFeel = function (n) {
+n = (n + 3) % 3;
+var tr = typeof document !== 'undefined' && document.getElementById('fq-feel-track');
+if (tr) { var c = tr.children[n]; if (c) tr.scrollTo({ left: c.offsetLeft - tr.offsetLeft - (tr.clientWidth * 0.05), behavior: 'smooth' }); }
+self.setState({ feel: n });
+};
 var lockedRooms = [];
 var lockedTotal = 0;
 if (gated) { lockedTotal = Math.max(0, rooms.length - 3); lockedRooms = rooms.slice(3, 9).map(function (r) { return { n: r.n, a: '••.• m²' }; }); rooms = rooms.slice(0, 3); }
@@ -842,6 +920,12 @@ hasPlan: !gated && !!PLAN[code],
 noPlan: !gated && !PLAN[code],
 noPlanOpen: !gated && !PLAN[code],
 gated: gated,
+showFeel: code === 'Q',
+feelCounter: ('0' + ((this.state && this.state.feel || 0) + 1)) + ' / 03',
+feelPrev: function () { goFeel(((self.state && self.state.feel) || 0) - 1); },
+feelNext: function () { goFeel(((self.state && self.state.feel) || 0) + 1); },
+feel: FEEL.map(function (f, n) { return { n: '0' + (n + 1), label: f[0], title: f[1], text: f[2], src: f[3], poster: f[4], alt: f[5], cls: 'fq-feel' + (n === ((self.state && self.state.feel) || 0) ? ' is-on' : '') }; }),
+feelDots: FEEL.map(function (f, n) { var on = n === ((self.state && self.state.feel) || 0); return { aria: 'Show ' + f[1], pick: function () { goFeel(n); }, style: 'width: ' + (on ? 36 : 10) + 'px; height: 10px; border-radius: 6px; border: none; padding: 0; cursor: pointer; background: ' + (on ? '#D17A54' : 'rgba(244,238,234,0.3)') + '; transition: width .35s ease, background .35s ease' }; }),
 glance: [
 { k: 'Bathrooms', v: bathTxt },
 { k: 'Interior', v: fmt(int) },
