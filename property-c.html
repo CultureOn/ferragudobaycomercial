@@ -41,6 +41,16 @@ body{margin:0}
 .fq-card{transition:transform .35s ease, box-shadow .35s ease}
 .fq-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(38,28,25,0.12)}
 a{color:#A45F4C}a:hover{color:#261C19}
+
+.fq-blur{filter:blur(7px) saturate(0.9);transform:scale(1.04);transition:filter .6s ease,transform .8s ease}
+.fq-plan:hover .fq-blur{filter:blur(5.5px) saturate(1);transform:scale(1.06)}
+.fq-blur-soft{filter:blur(4.5px)}
+.fq-btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.fq-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(38,28,25,0.22)}
+a.fq-btn[style*="#A45F4C"]:hover{background:#8E4F3E!important}
+a.fq-btn[style*="#261C19"]:hover{background:#3A2C27!important}
+@media (max-width: 640px){.fq-plan{min-height:460px!important}}
+@media (prefers-reduced-motion: reduce){.fq-blur,.fq-btn{transition:none}}
 </style>
 <style>
 @font-face{font-family:"Recia";src:url("assets/c1a434865c74be167c97739b9eb11b25.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
@@ -227,6 +237,20 @@ body{margin:0}
 <div style="display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid rgba(38,28,25,0.18); font-size: 14px"><span>{{r.n}}</span><span>{{r.a}}</span></div>
 </sc-for>
 </div>
+<sc-if value="{{gated}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; min-height: 260px">
+<div aria-hidden="true" class="fq-blur-soft" style="display: flex; flex-direction: column; user-select: none; pointer-events: none">
+<sc-for list="{{lockedRooms}}" as="r" hint-placeholder-count="8">
+<div style="display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid rgba(38,28,25,0.18); font-size: 14px"><span>{{r.n}}</span><span>{{r.a}}</span></div>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(235,226,220,0.2) 0%, rgba(235,226,220,0.85) 50%, rgba(235,226,220,0.95) 100%)"></div>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 16px">
+<span style="font-size: 14px; color: #3E302B">{{lockedCount}} more rooms, with their exact areas, in the brochure.</span>
+<a href="#brochure" data-property="{{code}}" class="fq-btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: 6px; background: #A45F4C; color: #F4EEEA; text-decoration: none; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Request brochure</a>
+</div>
+</div>
+</sc-if>
 </sc-if>
 <sc-if value="{{noRooms}}" hint-placeholder-val="{{ false }}">
 <div style="border: 1px dashed #A45F4C; padding: 32px; display: flex; flex-direction: column; gap: 12px; background: #F4EEEA">
@@ -245,14 +269,53 @@ body{margin:0}
 <span style="font-size: 12px; letter-spacing: 0.3em; color: #A45F4C">2D FLOOR PLAN</span>
 <h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: 36px; line-height: 1.12">Property {{code}} floor plan</h2>
 </div>
-<span style="display: flex; flex-wrap: wrap; gap: 10px"><sc-if value="{{hasPlan}}" hint-placeholder-val="{{ false }}"><a href="{{planSrc}}" download="{{planPdfName}}" style="display: inline-flex; align-items: center; gap: 10px; background: #261C19; color: #F4EEEA; text-decoration: none; padding: 14px 22px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Download floor plan (PDF)</a></sc-if><sc-if value="{{noPlan}}" hint-placeholder-val="{{ true }}"><a href="contact.html#form" style="display: inline-flex; align-items: center; gap: 10px; background: #261C19; color: #F4EEEA; text-decoration: none; padding: 14px 22px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Request floor plan (PDF)</a></sc-if></span>
+<span style="display: flex; flex-wrap: wrap; gap: 10px"><sc-if value="{{hasPlan}}" hint-placeholder-val="{{ false }}"><a href="{{planSrc}}" download="{{planPdfName}}" style="display: inline-flex; align-items: center; gap: 10px; background: #261C19; color: #F4EEEA; text-decoration: none; padding: 14px 22px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Download floor plan (PDF)</a></sc-if><sc-if value="{{gated}}" hint-placeholder-val="{{ false }}"><a href="#brochure" data-property="{{code}}" class="fq-btn" style="display: inline-flex; align-items: center; gap: 10px; background: #261C19; color: #F4EEEA; text-decoration: none; padding: 14px 22px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Request brochure</a></sc-if><sc-if value="{{noPlanOpen}}" hint-placeholder-val="{{ true }}"><a href="contact.html#form" style="display: inline-flex; align-items: center; gap: 10px; background: #261C19; color: #F4EEEA; text-decoration: none; padding: 14px 22px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Request floor plan (PDF)</a></sc-if></span>
 </div>
 <sc-if value="{{hasPlan}}" hint-placeholder-val="{{ true }}">
 <div style="background: #FBF8F6; border: 1px solid rgba(38,28,25,0.12); border-radius: 6px; padding: 40px; display: flex; justify-content: center">
 <img src="{{planSrc}}" alt="Property {{code}} floor plan" style="display: block; max-width: 100%; max-height: 980px; height: auto">
 </div>
 </sc-if>
-<sc-if value="{{noPlan}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{gated}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch">
+<div class="fq-plan" style="flex: 999 1 560px; min-width: 0; min-height: 560px; position: relative; overflow: hidden; border-radius: 6px; background: #FBF8F6; border: 1px solid rgba(38,28,25,0.12)">
+<img src="{{refSrc}}" alt="" aria-hidden="true" class="fq-blur" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 36px; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(244,238,234,0.82) 0%, rgba(244,238,234,0.55) 55%, rgba(244,238,234,0.35) 100%)"></div>
+<div style="position: relative; z-index: 1; min-height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 48px 32px; box-sizing: border-box">
+<span style="width: 52px; height: 52px; border-radius: 50%; background: #F4EEEA; border: 1px solid rgba(164,95,76,0.4); color: #A45F4C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M208,84H172V56a44,44,0,0,0-88,0V84H48A12,12,0,0,0,36,96V208a12,12,0,0,0,12,12H208a12,12,0,0,0,12-12V96A12,12,0,0,0,208,84ZM92,56a36,36,0,0,1,72,0V84H92ZM212,208a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V96a4,4,0,0,1,4-4H208a4,4,0,0,1,4,4Zm-76-56a8,8,0,1,1-8-8A8,8,0,0,1,136,152Z"></path></svg></span>
+<span style="font-size: 11px; letter-spacing: 0.28em; color: #A45F4C">PROPERTY {{code}} · DETAILED FLOOR PLAN</span>
+<h3 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; color: #261C19">Discover your future home.</h3>
+<p style="margin: 0; max-width: 440px; font-size: 16px; line-height: 1.65; color: #3E302B">Request our brochure to explore the detailed floor plan, dimensions and property specifications.</p>
+<a href="#brochure" data-property="{{code}}" class="fq-btn" style="margin-top: 6px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 30px; border-radius: 6px; background: #A45F4C; color: #F4EEEA; text-decoration: none; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; box-shadow: 0 10px 24px rgba(164,95,76,0.28)"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Request brochure</a>
+</div>
+</div>
+<aside class="fq-side" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; background: #FBF8F6; border: 1px solid rgba(38,28,25,0.12); border-radius: 6px; overflow: hidden">
+<div style="padding: 26px 26px 8px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 11px; letter-spacing: 0.22em; color: #A45F4C">PROPERTY {{code}} · AT A GLANCE</span>
+<span style="font-family: Recia, Georgia, serif; font-size: 24px; line-height: 1.2">{{typeLabel}}</span>
+</div>
+<div style="padding: 0 26px; display: flex; flex-direction: column">
+<sc-for list="{{glance}}" as="g" hint-placeholder-count="5">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(38,28,25,0.12); font-size: 14px"><span style="color: #5A4A44">{{g.k}}</span><span style="font-weight: 500">{{g.v}}</span></div>
+</sc-for>
+</div>
+<div style="position: relative; flex: 1; margin-top: 18px; min-height: 300px; border-top: 1px solid rgba(38,28,25,0.12)">
+<div aria-hidden="true" class="fq-blur-soft" style="padding: 18px 26px; display: flex; flex-direction: column; user-select: none; pointer-events: none">
+<span style="font-size: 11px; letter-spacing: 0.2em; color: #A45F4C; padding-bottom: 8px">DETAILED SPECIFICATIONS</span>
+<sc-for list="{{lockedRows}}" as="l" hint-placeholder-count="8">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(38,28,25,0.12); font-size: 14px"><span>{{l.k}}</span><span>{{l.v}}</span></div>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(251,248,246,0.35) 0%, rgba(251,248,246,0.85) 55%, rgba(251,248,246,0.95) 100%)"></div>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px">
+<span style="font-family: Recia, Georgia, serif; font-size: 20px; line-height: 1.25; color: #261C19">Room areas, finishes<br>and full specifications</span>
+<a href="#brochure" data-property="{{code}}" class="fq-btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 6px; background: #261C19; color: #F4EEEA; text-decoration: none; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Request brochure</a>
+</div>
+</div>
+</aside>
+</div>
+</sc-if>
+<sc-if value="{{noPlanOpen}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-wrap: wrap; gap: 32px">
 <div style="flex: 999 1 560px; min-width: 0; min-height: 520px; background: #FBF8F6; border: 1px dashed #A45F4C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 32px; box-sizing: border-box">
 <span style="font-size: 12px; letter-spacing: 0.2em; color: #A45F4C">[ 2D FLOOR PLAN · PROPERTY {{code}} ]</span>
@@ -375,8 +438,9 @@ body{margin:0}
 </div>
 <div style="flex: 1.4 1 380px; padding: 40px 40px 32px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
 <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
-<span style="font-size: 11px; letter-spacing: 0.3em; color: #A45F4C">FERRAGUDO BAY</span>
+<span style="font-size: 11px; letter-spacing: 0.3em; color: #A45F4C">{{kicker}}</span>
 <h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em">Receive the brochure</h2>
+<sc-if value="{{hasProp}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px; background: #EBE2DC; font-size: 13px; color: #261C19">Your enquiry: <strong style="font-weight: 500">Property {{prop}}</strong> · floor plan and specifications</span></sc-if>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A4A44">Leave your details and download it straight away. We will also keep you informed about prices and availability.</p>
 <form onSubmit="{{submit}}" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; padding-top: 4px">
 <label style="display: flex; flex-direction: column; gap: 6px"><span class="fbh-lbl">FIRST NAME *</span><input name="first" type="text" required autocomplete="given-name" class="fbh-in"></label>
@@ -581,6 +645,10 @@ var outLabel = ph ? 'Private rooftop' : 'Private garden';
 var outVal = out ? fmt(out) : '—';
 var refCode = REF[t];
 var rooms = (ROOMS[code] || []).map(function (r) { return { n: r[0], a: r[1] == null ? '—' : fmt(r[1]) }; });
+var gated = code === 'Q';
+var lockedRooms = [];
+var lockedTotal = 0;
+if (gated) { lockedTotal = Math.max(0, rooms.length - 3); lockedRooms = rooms.slice(3, 9).map(function (r) { return { n: r.n, a: '••.• m²' }; }); rooms = rooms.slice(0, 3); }
 var markerBase = 'position: absolute; width: 58px; height: 58px; transform: translate(-50%, -50%); border-radius: 50%; border: 4px solid #D17A54; background: rgba(209,122,84,0.22); box-shadow: 0 0 0 6px rgba(209,122,84,0.25); ';
 var intro = ph
 ? 'A ' + bedsAdj + ' penthouse on level 2, with balconies and a private rooftop with jacuzzi, outdoor kitchen and pergola, overlooking the Arade.'
@@ -769,8 +837,19 @@ specs: specs.map(function (s) { return { k: s[0], v: s[1], w: s[2] ? 600 : 400 }
 rooms: rooms,
 hasRooms: rooms.length > 0,
 noRooms: rooms.length === 0,
-hasPlan: !!PLAN[code],
-noPlan: !PLAN[code],
+hasPlan: !gated && !!PLAN[code],
+noPlan: !gated && !PLAN[code],
+noPlanOpen: !gated && !PLAN[code],
+gated: gated,
+glance: [
+{ k: 'Bathrooms', v: bathTxt },
+{ k: 'Interior', v: fmt(int) },
+{ k: ph ? 'Private rooftop' : (out ? 'Private garden' : 'Balconies'), v: ph ? fmt(out) : (out ? fmt(out) : fmt(bal)) },
+{ k: 'Level', v: ph ? 'Level 2 + rooftop' : 'Ground floor' }
+],
+lockedRows: [['Balconies', '••.• m²'], ['Total area', '•••.• m²'], ['Main suite', '••.• m²'], ['Living & dining', '••.• m²'], ['Kitchen', '••.• m²'], ['Orientation', '•••••'], ['Finishes', '•••••••••'], ['Price', '€ •.•••.•••']].map(function (r) { return { k: r[0], v: r[1] }; }),
+lockedRooms: lockedRooms,
+lockedCount: lockedTotal,
 planSrc: PLAN[code] || '',
 refCode: refCode,
 refSrc: PLAN[refCode],
@@ -806,7 +885,8 @@ this._onDocClick = function (e) {
 var a = e.target && e.target.closest ? e.target.closest('a[href$="#brochure"]') : null;
 if (!a) return;
 e.preventDefault();
-self.setState({ open: true });
+var pr = a.getAttribute('data-property');
+self.setState({ open: true, prop: pr || null });
 };
 document.addEventListener('click', this._onDocClick, true);
 this._onKey = function (e) { if (e.key === 'Escape' && self.state && self.state.open) self.setState({ open: false }); };
@@ -834,10 +914,13 @@ return { label: l[1], href: l[2], cls: on ? 'fbh-act' : '', style: 'text-decorat
 }),
 hcls: 'fbh' + (this.state && this.state.scrolled ? ' is-scrolled' : ''),
 isOpen: !!s.open,
-open: function () { self.setState({ open: true }); },
+open: function () { self.setState({ open: true, prop: null }); },
 close: function () { self.setState({ open: false }); },
 backdrop: function (e) { if (e && e.target === e.currentTarget) self.setState({ open: false }); },
 sent: !!s.sent,
+kicker: s.prop ? 'FERRAGUDO BAY · PROPERTY ' + s.prop : 'FERRAGUDO BAY',
+hasProp: !!s.prop,
+prop: s.prop || '',
 notSent: !s.sent,
 thanksName: s.first ? ', ' + s.first : '',
 sentEmail: s.email || 'your inbox',
@@ -855,6 +938,7 @@ country: f && f.country ? f.country.value : '',
 role: s.role || '',
 interest: Object.keys(picked).filter(function (k) { return picked[k]; }),
 source: 'brochure',
+property: s.prop || '',
 page: (typeof location !== 'undefined' ? location.pathname : ''),
 date: new Date().toISOString()
 };

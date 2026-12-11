@@ -244,8 +244,9 @@ body{margin:0}
 </div>
 <div style="flex: 1.4 1 380px; padding: 40px 40px 32px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
 <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
-<span style="font-size: 11px; letter-spacing: 0.3em; color: #A45F4C">FERRAGUDO BAY</span>
+<span style="font-size: 11px; letter-spacing: 0.3em; color: #A45F4C">{{kicker}}</span>
 <h2 style="margin: 0; font-family: Recia, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em">Receive the brochure</h2>
+<sc-if value="{{hasProp}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px; background: #EBE2DC; font-size: 13px; color: #261C19">Your enquiry: <strong style="font-weight: 500">Property {{prop}}</strong> · floor plan and specifications</span></sc-if>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A4A44">Leave your details and download it straight away. We will also keep you informed about prices and availability.</p>
 <form onSubmit="{{submit}}" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; padding-top: 4px">
 <label style="display: flex; flex-direction: column; gap: 6px"><span class="fbh-lbl">FIRST NAME *</span><input name="first" type="text" required autocomplete="given-name" class="fbh-in"></label>
@@ -437,7 +438,8 @@ this._onDocClick = function (e) {
 var a = e.target && e.target.closest ? e.target.closest('a[href$="#brochure"]') : null;
 if (!a) return;
 e.preventDefault();
-self.setState({ open: true });
+var pr = a.getAttribute('data-property');
+self.setState({ open: true, prop: pr || null });
 };
 document.addEventListener('click', this._onDocClick, true);
 this._onKey = function (e) { if (e.key === 'Escape' && self.state && self.state.open) self.setState({ open: false }); };
@@ -465,10 +467,13 @@ return { label: l[1], href: l[2], cls: on ? 'fbh-act' : '', style: 'text-decorat
 }),
 hcls: 'fbh' + (this.state && this.state.scrolled ? ' is-scrolled' : ''),
 isOpen: !!s.open,
-open: function () { self.setState({ open: true }); },
+open: function () { self.setState({ open: true, prop: null }); },
 close: function () { self.setState({ open: false }); },
 backdrop: function (e) { if (e && e.target === e.currentTarget) self.setState({ open: false }); },
 sent: !!s.sent,
+kicker: s.prop ? 'FERRAGUDO BAY · PROPERTY ' + s.prop : 'FERRAGUDO BAY',
+hasProp: !!s.prop,
+prop: s.prop || '',
 notSent: !s.sent,
 thanksName: s.first ? ', ' + s.first : '',
 sentEmail: s.email || 'your inbox',
@@ -486,6 +491,7 @@ country: f && f.country ? f.country.value : '',
 role: s.role || '',
 interest: Object.keys(picked).filter(function (k) { return picked[k]; }),
 source: 'brochure',
+property: s.prop || '',
 page: (typeof location !== 'undefined' ? location.pathname : ''),
 date: new Date().toISOString()
 };
