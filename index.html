@@ -248,7 +248,7 @@ body{margin:0}
 <a href="the-project.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #261C19; text-decoration: none; border-bottom: 1px solid #261C19; padding-bottom: 6px">All features <span aria-hidden="true">→</span></a>
 </div>
 <div class="fb-reveal" style="flex: 1 1 640px; align-self: center; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #261C19">
-<iframe src="https://www.youtube-nocookie.com/embed/6zqt1ZJQz4s?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=6zqt1ZJQz4s&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;iv_load_policy=3" title="Ferragudo Bay — the project" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none"></iframe>
+<video id="fb-project-video" src="assets/741ae9529ada81c630bdb601f92b881d.mp4" poster="assets/75683e040dd37f3a94b98147bec26d36.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Aerial film of Ferragudo Bay, between the village and the Arade river" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 </div>
 </div>
 </section>
@@ -563,6 +563,18 @@ body{margin:0}
 DCLite.defaults({"Header": {"active": "home"}, "Mapa": {"theme": "light"}, "Formulario": {"theme": "light"}});
 DCLite.define("Main", function (DCLogic) {
 class Component extends DCLogic {
+componentDidMount() {
+if (typeof document === 'undefined') return;
+var v = document.getElementById('fb-project-video');
+if (!v) return;
+v.muted = true; v.defaultMuted = true; v.playsInline = true;
+var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+if (typeof IntersectionObserver !== 'undefined') {
+this._vio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else v.pause(); }); }, { threshold: 0.25 });
+this._vio.observe(v);
+} else { go(); }
+}
+componentWillUnmount() { if (this._vio) this._vio.disconnect(); }
 renderVals() {
 return {};
 }
