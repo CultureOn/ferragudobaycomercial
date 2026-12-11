@@ -224,12 +224,6 @@ body{margin:0}
 <a href="contact.html#form" class="fbh-cta" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 6px">Waiting List</a>
 </div>
 </header>
-
-<button type="button" onClick="{{open}}" aria-label="Download the brochure" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px 10px 10px; border: none; border-radius: 999px; background: #213B4F; color: #F4EEEA; font-family: General Sans, sans-serif; font-size: 13px; letter-spacing: 0.06em; cursor: pointer; box-shadow: 0 10px 30px rgba(33,59,79,0.35)">
-<span style="width: 40px; height: 40px; border-radius: 50%; background: #F4EEEA; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true" fill="#213B4F"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg></span>
-<span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px"><span style="text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px">Get the brochure</span><span style="font-size: 11px; color: #B8C6D6">Free · PDF · 20 pages</span></span>
-</button>
-
 <sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
 <div onClick="{{backdrop}}" style="position: fixed; inset: 0; z-index: 80; background: rgba(38,28,25,0.62); display: flex; align-items: center; justify-content: center; padding: 24px; overflow-y: auto; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px)">
 <div role="dialog" aria-modal="true" aria-label="Request the brochure" class="fbh-modal" style="position: relative; width: 100%; max-width: 920px; max-height: calc(100vh - 48px); overflow-y: auto; background: #F4EEEA; color: #261C19; display: flex; flex-wrap: wrap; border-radius: 6px; box-shadow: 0 30px 80px rgba(38,28,25,0.4)">
