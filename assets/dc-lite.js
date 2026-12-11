@@ -34,7 +34,7 @@
   }
   function camel(s) { return s.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); }); }
 
-  var BOOL = { disabled: 1, checked: 1, selected: 1, hidden: 1, required: 1, readonly: 1, multiple: 1, open: 1 };
+  var BOOL = { disabled: 1, checked: 1, selected: 1, hidden: 1, required: 1, readonly: 1, multiple: 1, open: 1, muted: 1, autoplay: 1, loop: 1, playsinline: 1 };
 
   // Build a virtual tree (plain objects) from template nodes + scope.
   function build(node, scope, out, owner) {
