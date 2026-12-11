@@ -439,23 +439,23 @@ body{margin:0}
 
 <div style="flex: 2.2 1 420px; position: relative; min-height: 520px; background: #E5E3DF">
 <iframe src="{{mapSrc}}" title="{{mapTitle}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe>
-<div style="position: absolute; left: 12px; bottom: 12px; right: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; pointer-events: none">
-<div style="pointer-events: auto; background: #FBF8F6; border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; max-width: 340px; box-shadow: 0 4px 16px rgba(38,28,25,0.2); color: #261C19">
+</div>
+
+<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 18px 24px; border-top: 1px solid rgba(38,28,25,0.12); background: #FBF8F6; color: #261C19">
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
 <span style="font-size: 10px; letter-spacing: 0.2em; color: #A45F4C">{{selCat}}</span>
 <span style="font-family: Recia, Georgia, serif; font-size: 19px; line-height: 1.2">{{selName}}</span>
 <span style="font-size: 13px; color: #5A4A44">{{selMeta}}</span>
 </div>
-<div style="pointer-events: auto; display: flex; flex-wrap: wrap; gap: 8px">
-<span style="display: inline-flex; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 8px rgba(38,28,25,0.2)">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="display: inline-flex; border-radius: 6px; overflow: hidden; border: 1px solid rgba(38,28,25,0.35)">
 <button type="button" onClick="{{setMap}}" style="{{mapBtn}}">Map</button>
 <button type="button" onClick="{{setSat}}" style="{{satBtn}}">Satellite</button>
 </span>
-<a href="{{dirHref}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 6px; background: #A45F4C; color: #F4EEEA; text-decoration: none; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 2px 8px rgba(38,28,25,0.2)"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M235.33,116.72,139.28,20.66a16,16,0,0,0-22.56,0l-96,96.06a16,16,0,0,0,0,22.56l96.05,96.06h0a16,16,0,0,0,22.56,0l96.05-96.06a16,16,0,0,0,0-22.56ZM128,224h0L32,128,128,32,224,128Zm28.66-115.31a4,4,0,0,1,0,5.65l-24,24a4,4,0,0,1-5.66-5.65L144.34,116H112a20,20,0,0,0-20,20v16a4,4,0,0,1-8,0V136a28,28,0,0,1,28-28h32.34L127,90.83a4,4,0,0,1,5.66-5.66Z"></path></svg>Directions</a>
-<a href="{{openHref}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 6px; background: #FBF8F6; color: #261C19; text-decoration: none; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 2px 8px rgba(38,28,25,0.2)">Open in Google Maps ↗</a>
+<a href="{{dirHref}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 6px; background: #A45F4C; color: #F4EEEA; text-decoration: none; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: none"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M235.33,116.72,139.28,20.66a16,16,0,0,0-22.56,0l-96,96.06a16,16,0,0,0,0,22.56l96.05,96.06h0a16,16,0,0,0,22.56,0l96.05-96.06a16,16,0,0,0,0-22.56ZM128,224h0L32,128,128,32,224,128Zm28.66-115.31a4,4,0,0,1,0,5.65l-24,24a4,4,0,0,1-5.66-5.65L144.34,116H112a20,20,0,0,0-20,20v16a4,4,0,0,1-8,0V136a28,28,0,0,1,28-28h32.34L127,90.83a4,4,0,0,1,5.66-5.66Z"></path></svg>Directions</a>
+<a href="{{openHref}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 6px; background: transparent; border: 1px solid rgba(38,28,25,0.35); color: #261C19; text-decoration: none; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: none">Open in Google Maps ↗</a>
 </div>
 </div>
-</div>
-
 </div>
 
 <span style="{{noteStyle}}">Approximate driving times from Ferragudo Bay. Map data © Google.</span>
