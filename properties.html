@@ -469,7 +469,7 @@ outLabel: ph ? 'ROOFTOP' : 'GARDEN', outLabelLow: ph ? 'Private rooftop' : 'Priv
 out: r[5] ? fmt(r[5]) : '—', total: fmt(r[3] + r[4] + (r[5] || 0)),
 href: 'Fracao-' + r[0] + '.dc.html',
 img: r[0] === 'Q' ? IMG.Q : (ph ? IMG.P : IMG.G),
-sigStyle: r[0] === 'Q' ? 'position: absolute; right: 14px; top: 14px; background: #261C19; color: #D17A54; padding: 6px 10px; border-radius: 6px; font-size: 11px; letter-spacing: 0.14em' : 'display: none'
+sigStyle: r[0] === 'Q' ? 'position: absolute; left: 14px; top: 50px; background: #261C19; color: #D17A54; padding: 6px 10px; border-radius: 6px; font-size: 11px; letter-spacing: 0.14em' : 'display: none'
 };
 };
 var match = function (r) { return (bed === 'all' || r[1] === bed) && (lvl === 'all' || r[2] === lvl); };

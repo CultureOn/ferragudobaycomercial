@@ -93,7 +93,16 @@
   }
 
   // ---- DOM patching ----
+  var PAGES = { Main: 'index.html', Historia: 'the-story.html', Projeto: 'the-project.html', Residencias: 'properties.html', Localizacao: 'location.html', Galeria: 'gallery.html', Contacto: 'contact.html' };
+  function fixHref(v) {
+    return String(v).replace(/(^|\/)([A-Za-z0-9-]+)\.dc\.html/, function (all, pre, name) {
+      if (PAGES[name]) return pre + PAGES[name];
+      var m = /^Fracao-([A-Z]+)$/.exec(name);
+      return m ? pre + 'property-' + m[1].toLowerCase() + '.html' : all;
+    });
+  }
   function setAttr(dom, n, v) {
+    if (n === 'href' && v != null && v !== false) v = fixHref(v);
     if (v === false || v == null) {
       if (BOOL[n] && n in dom) dom[n] = false;
       dom.removeAttribute(n); return;
