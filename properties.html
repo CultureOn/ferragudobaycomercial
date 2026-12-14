@@ -51,6 +51,14 @@ a{color:#A45F4C}a:hover{color:#261C19}
 .fr-card{flex-direction:row!important}.fr-img{height:auto!important;width:36%;flex:none;min-height:150px}.fr-img>span:first-of-type{left:8px!important;top:8px!important;font-size:9px!important;padding:4px 6px!important;letter-spacing:0.1em!important}
 .fr-img>span:nth-of-type(2){left:8px!important;top:34px!important;font-size:9px!important;padding:4px 6px!important;letter-spacing:0.1em!important}.fr-body{padding:14px!important;gap:10px!important}.fr-name{font-size:22px!important}.fr-body span[style*="font-size: 14px"]{font-size:13px!important}.fr-body span[style*="font-size: 10px"]{font-size:9px!important;letter-spacing:0.08em!important}
 .fr-more{display:none!important}}
+.fr-kind-m{display:none}
+@media (max-width:640px){
+.fr-bar-in{display:grid!important;grid-template-columns:1fr auto;gap:10px!important;padding:16px 5%!important}
+.fr-lvl{grid-column:1 / -1}.fr-sort{grid-column:1 / -1;display:flex!important}.fr-sort .fr-seg{flex:1}.fr-sp{display:none}
+.fr-count{align-self:center}.fr-view>button{white-space:nowrap}.fr-view{justify-self:end}
+.fr-seg>button{flex:1;justify-content:center;text-align:center;min-height:40px!important;padding:0 8px!important;font-size:12px!important;line-height:1.2!important}
+.fr-lvl{display:flex!important}
+.fr-img>span:first-of-type{display:none!important}.fr-img>span:nth-of-type(2){top:8px!important}.fr-kind-m{display:block;margin-top:3px;font-size:9px;letter-spacing:0.12em;color:#8E7F78}}
 </style>
 <style>
 @font-face{font-family:"Recia";src:url("assets/c1a434865c74be167c97739b9eb11b25.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
@@ -140,22 +148,22 @@ body{margin:0}
 </section>
 
 <section class="fr-bar" style="position: sticky; top: 72px; z-index: 20; background: rgba(244,238,234,0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid rgba(38,28,25,0.1); border-bottom: 1px solid rgba(38,28,25,0.1)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 14px 5%; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center">
-<span style="display: inline-flex; border: 1px solid rgba(38,28,25,0.3); border-radius: 6px; overflow: hidden">
+<div class="fr-bar-in" style="max-width: 1240px; margin: 0 auto; padding: 14px 5%; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center">
+<span class="fr-seg fr-lvl" style="display: inline-flex; border: 1px solid rgba(38,28,25,0.3); border-radius: 6px; overflow: hidden">
 <sc-for list="{{levels}}" as="lv" hint-placeholder-count="3">
 <button type="button" onClick="{{lv.pick}}" aria-pressed="{{lv.on}}" style="{{lv.style}}">{{lv.label}}</button>
 </sc-for>
 </span>
-<label style="display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.12em; color: #5A4A44">SORT
-<span style="display: inline-flex; border: 1px solid rgba(38,28,25,0.3); border-radius: 6px; overflow: hidden">
+<label class="fr-sort" style="display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.12em; color: #5A4A44">SORT
+<span class="fr-seg" style="display: inline-flex; border: 1px solid rgba(38,28,25,0.3); border-radius: 6px; overflow: hidden">
 <sc-for list="{{sorts}}" as="so" hint-placeholder-count="3">
 <button type="button" onClick="{{so.pick}}" aria-pressed="{{so.on}}" style="{{so.style}}">{{so.label}}</button>
 </sc-for>
 </span>
 </label>
-<span style="flex: 1"></span>
-<span style="font-size: 14px; color: #5A4A44" aria-live="polite"><strong style="color: #261C19; font-weight: 500">{{count}}</strong> {{countWord}}</span>
-<span style="display: inline-flex; border: 1px solid #261C19; border-radius: 6px; overflow: hidden">
+<span class="fr-sp" style="flex: 1"></span>
+<span class="fr-count" style="font-size: 14px; color: #5A4A44" aria-live="polite"><strong style="color: #261C19; font-weight: 500">{{count}}</strong> {{countWord}}</span>
+<span class="fr-seg fr-view" style="display: inline-flex; border: 1px solid #261C19; border-radius: 6px; overflow: hidden">
 <sc-for list="{{views}}" as="vw" hint-placeholder-count="2">
 <button type="button" onClick="{{vw.pick}}" aria-pressed="{{vw.on}}" style="{{vw.style}}"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="{{vw.d}}"></path></svg>{{vw.label}}</button>
 </sc-for>
@@ -170,7 +178,7 @@ body{margin:0}
 <a href="{{u.href}}" class="fr-card" style="background: #FBF8F6; border: 1px solid rgba(38,28,25,0.12); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; color: #261C19; text-decoration: none">
 <div class="fb-zoom fr-img" style="height: 200px; position: relative"><img src="{{u.img}}" alt="{{u.kind}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; left: 14px; top: 14px; background: rgba(244,238,234,0.92); color: #261C19; padding: 6px 10px; border-radius: 6px; font-size: 11px; letter-spacing: 0.14em">{{u.badge}}</span><span style="{{u.sigStyle}}">ONE OF ONE</span></div>
 <div class="fr-body" style="padding: 20px; display: flex; flex-direction: column; gap: 14px; flex: 1">
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; letter-spacing: 0.16em; color: #A45F4C">{{u.beds}}</span><span class="fr-name" style="font-family: Recia, Georgia, serif; font-size: 28px; line-height: 1; white-space: nowrap">Property {{u.code}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; letter-spacing: 0.16em; color: #A45F4C">{{u.beds}}<span class="fr-kind-m">{{u.badge}}</span></span><span class="fr-name" style="font-family: Recia, Georgia, serif; font-size: 28px; line-height: 1; white-space: nowrap">Property {{u.code}}</span></div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border-top: 1px solid rgba(38,28,25,0.12); padding-top: 12px">
 <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; letter-spacing: 0.14em; color: #8E7F78">INTERIOR</span><span style="font-size: 14px">{{u.int}}</span></span>
 <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; letter-spacing: 0.14em; color: #8E7F78">BALCONIES</span><span style="font-size: 14px">{{u.bal}}</span></span>
