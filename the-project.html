@@ -22,6 +22,8 @@
 @font-face{font-family:"General Sans";src:url("assets/ea03dc789162116d7e918ae38d5d17f4.otf") format("opentype");font-weight:600;font-style:italic;font-display:swap}
 @font-face{font-family:"General Sans";src:url("assets/bb6ff92eba947e0ce4d2bdf423ca840e.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"General Sans";src:url("assets/534378fdbb34fdd42f44be1622121d63.otf") format("opentype");font-weight:700;font-style:italic;font-display:swap}
+.pj-stat+.pj-stat{border-left:1px solid rgba(244,238,234,0.15);padding-left:40px!important}
+@media (max-width:760px){.pj-stats{grid-template-columns:1fr!important}.pj-stat+.pj-stat{border-left:0;padding-left:0!important;border-top:1px solid rgba(244,238,234,0.15)}.pj-stat{padding:28px 0!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
@@ -42,6 +44,20 @@ section{animation:fbUp linear both;animation-timeline:view();animation-range:ent
 a{color:#A45F4C}a:hover{color:#261C19}
 
 .rs-lockup{display:inline-flex;align-items:flex-end;gap:0.5em;line-height:1;white-space:nowrap}.rs-logo{display:block;width:10em;aspect-ratio:185/24;background:currentColor;-webkit-mask:url("assets/77b155b4f70a2380ffa451d2ed8a4cc4.svg") center/contain no-repeat;mask:url("assets/77b155b4f70a2380ffa451d2ed8a4cc4.svg") center/contain no-repeat}.rs-group{display:block;font-family:General Sans,sans-serif;font-weight:600;font-size:1.36em;letter-spacing:0.08em;line-height:0.74}
+</style>
+<style>
+@font-face{font-family:"General Sans";src:url("assets/848a449b10347df9128f98173d4d09ab.otf") format("opentype");font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/c6cb1f222c83c04a738a3e43c12ce8a2.otf") format("opentype");font-weight:200;font-style:italic;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/dba95b5e4f94af73bb7eb3e505c2e75e.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/fc73e20d0d274587e00cce0940b0f449.otf") format("opentype");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/e4184ccf3ee254acd2af694ee21de023.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/d23c705b60b491058922d26749e7f645.otf") format("opentype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/d73c4c94a0087bc2062f728045a62976.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/511a42df28c5bb4f081d0b26d2c630c9.otf") format("opentype");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/c8dc640cf3c5e1510973db15177fa50e.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/ea03dc789162116d7e918ae38d5d17f4.otf") format("opentype");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/bb6ff92eba947e0ce4d2bdf423ca840e.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/534378fdbb34fdd42f44be1622121d63.otf") format("opentype");font-weight:700;font-style:italic;font-display:swap}
 </style>
 <style>
 @font-face{font-family:"Recia";src:url("assets/c1a434865c74be167c97739b9eb11b25.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
@@ -96,17 +112,19 @@ body{margin:0}
 <p style="margin: 0; font-family: Recia, Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.4; color: #A45F4C">Set on the Algarve coastline, in the charming village of Ferragudo, Portugal.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.7">Where the village meets the river and opens to the sea, Ferragudo Bay brings together contemporary architecture and Algarve authenticity. A limited collection of private homes, each designed for comfort, privacy and timeless elegance, a few steps from the beaches, the marina and the heart of the village.</p>
 </div>
-<div style="flex: 1.2 1 480px; display: flex; justify-content: center">
+<div style="flex: 1.2 1 480px; display: flex; justify-content: flex-end">
 <div style="position: relative; width: 100%; max-width: 460px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 9999px 9999px 0 0">
 <img src="assets/865fcdd092c72040262f2a4bb7230a87.jpg" alt="Aerial view of Ferragudo Bay" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 </div>
 </div>
 </section>
 
-<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); background: #261C19; color: #F4EEEA">
-<div style="padding: 36px 5%; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; border-right: 1px solid rgba(244,238,234,0.15)"><svg width="34" height="34" viewBox="0 0 256 256" aria-hidden="true" style="margin-bottom: 10px" fill="#D17A54"><path d="M240,212H220V126.34l9.17,9.17a4,4,0,1,0,5.66-5.66L136.49,31.51a12,12,0,0,0-17,0L21.17,129.85a4,4,0,1,0,5.66,5.66L36,126.34V212H16a4,4,0,0,0,0,8H240a4,4,0,0,0,0-8ZM44,118.34l81.17-81.17a4,4,0,0,1,5.66,0L212,118.34V212H156V152a4,4,0,0,0-4-4H104a4,4,0,0,0-4,4v60H44ZM148,212H108V156h40Z"></path></svg><span style="font-family: Recia, Georgia, serif; font-size: 44px; font-weight: 300">45</span><span style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #D17A54">Unique properties</span></div>
-<div style="padding: 36px 5%; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; border-right: 1px solid rgba(244,238,234,0.15)"><svg width="34" height="34" viewBox="0 0 256 256" aria-hidden="true" style="margin-bottom: 10px" fill="#D17A54"><path d="M229.18,77.21A11.89,11.89,0,0,0,215,80.08l-37.81,40.76L138.9,35a12,12,0,0,0-21.82.05L78.81,120.84,41,80.08a12,12,0,0,0-20.81,10l0,.15,22.69,103.9A12,12,0,0,0,54.71,204H201.29a12,12,0,0,0,11.8-9.83l22.69-103.9,0-.15A11.89,11.89,0,0,0,229.18,77.21Zm-1.24,11.45L205.26,192.54l0,.16a4,4,0,0,1-3.94,3.3H54.71a4,4,0,0,1-3.94-3.3l0-.16L28.06,88.66a4,4,0,0,1,7-3.26.3.3,0,0,0,.08.08l42,45.24a4,4,0,0,0,6.59-1.09l40.72-91.31a4,4,0,0,1,7.24,0l40.74,91.35a4,4,0,0,0,6.59,1.09l42-45.24a.3.3,0,0,0,.08-.08,4,4,0,0,1,7,3.26Z"></path></svg><span style="font-family: Recia, Georgia, serif; font-size: 44px; font-weight: 300">23</span><span style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #D17A54">Penthouses</span></div>
-<div style="padding: 36px 5%; display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><svg width="34" height="34" viewBox="0 0 256 256" aria-hidden="true" style="margin-bottom: 10px" fill="#D17A54"><path d="M216,76H28V48a4,4,0,0,0-8,0V208a4,4,0,0,0,8,0V172H244v36a4,4,0,0,0,8,0V112A36,36,0,0,0,216,76ZM28,84h80v80H28Zm88,80V84H216a28,28,0,0,1,28,28v52Z"></path></svg><span style="font-family: Recia, Georgia, serif; font-size: 44px; font-weight: 300">1–4</span><span style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #D17A54">Bedrooms</span></div>
+<section style="background: #261C19; color: #F4EEEA">
+<div class="pj-stats" style="max-width: 1240px; margin: 0 auto; padding: 0 5%; display: grid; grid-template-columns: repeat(3, 1fr)">
+<div class="pj-stat" style="padding: 44px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><svg width="34" height="34" viewBox="0 0 256 256" aria-hidden="true" style="display: block; margin-bottom: 14px" fill="#D17A54"><path d="M240,212H220V126.34l9.17,9.17a4,4,0,1,0,5.66-5.66L136.49,31.51a12,12,0,0,0-17,0L21.17,129.85a4,4,0,1,0,5.66,5.66L36,126.34V212H16a4,4,0,0,0,0,8H240a4,4,0,0,0,0-8ZM44,118.34l81.17-81.17a4,4,0,0,1,5.66,0L212,118.34V212H156V152a4,4,0,0,0-4-4H104a4,4,0,0,0-4,4v60H44ZM148,212H108V156h40Z"></path></svg><span style="font-family: Recia, Georgia, serif; font-size: 44px; font-weight: 300">45</span><span style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #D17A54">Unique properties</span></div>
+<div class="pj-stat" style="padding: 44px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><svg width="34" height="34" viewBox="0 0 256 256" aria-hidden="true" style="display: block; margin-bottom: 14px" fill="#D17A54"><path d="M229.18,77.21A11.89,11.89,0,0,0,215,80.08l-37.81,40.76L138.9,35a12,12,0,0,0-21.82.05L78.81,120.84,41,80.08a12,12,0,0,0-20.81,10l0,.15,22.69,103.9A12,12,0,0,0,54.71,204H201.29a12,12,0,0,0,11.8-9.83l22.69-103.9,0-.15A11.89,11.89,0,0,0,229.18,77.21Zm-1.24,11.45L205.26,192.54l0,.16a4,4,0,0,1-3.94,3.3H54.71a4,4,0,0,1-3.94-3.3l0-.16L28.06,88.66a4,4,0,0,1,7-3.26.3.3,0,0,0,.08.08l42,45.24a4,4,0,0,0,6.59-1.09l40.72-91.31a4,4,0,0,1,7.24,0l40.74,91.35a4,4,0,0,0,6.59,1.09l42-45.24a.3.3,0,0,0,.08-.08,4,4,0,0,1,7,3.26Z"></path></svg><span style="font-family: Recia, Georgia, serif; font-size: 44px; font-weight: 300">23</span><span style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #D17A54">Penthouses</span></div>
+<div class="pj-stat" style="padding: 44px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><svg width="34" height="34" viewBox="0 0 256 256" aria-hidden="true" style="display: block; margin-bottom: 14px" fill="#D17A54"><path d="M216,76H28V48a4,4,0,0,0-8,0V208a4,4,0,0,0,8,0V172H244v36a4,4,0,0,0,8,0V112A36,36,0,0,0,216,76ZM28,84h80v80H28Zm88,80V84H216a28,28,0,0,1,28,28v52Z"></path></svg><span style="font-family: Recia, Georgia, serif; font-size: 44px; font-weight: 300">1–4</span><span style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #D17A54">Bedrooms</span></div>
+</div>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 120px 5% 96px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
