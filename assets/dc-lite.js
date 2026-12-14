@@ -28,7 +28,17 @@
     return v;
   }
   var WHOLE = /^\s*\{\{([^}]+)\}\}\s*$/;
-  var I18N = window.DC_I18N || null;
+  var I18N = null, LANG = 'en', ALL = [], EN_TITLE = document.title;
+  function setI18N(l) {
+    var A = window.DC_I18N_ALL || {};
+    if (!A[l]) l = 'en';
+    LANG = l;
+    I18N = l === 'en' ? null : A[l];
+    if (I18N && !I18N.rules) I18N.rules = window.DC_I18N_RULES ? window.DC_I18N_RULES(l, I18N.dict) : [];
+    document.documentElement.lang = l;
+    document.title = I18N ? tr(EN_TITLE) : EN_TITLE;
+  }
+  try { setI18N(localStorage.getItem('fb-lang') || 'en'); } catch (e) { setI18N('en'); }
   var TR_ATTRS = { alt: 1, 'aria-label': 1, placeholder: 1, title: 1 };
   function tr(s) {
     if (!I18N || typeof s !== 'string') return s;
@@ -211,6 +221,7 @@
     if (!logic.state) logic.state = {};
     logic.__inst = this;
     this.logic = logic;
+    ALL.push(this);
     this.mounted = false;
     this.render();
   }
@@ -251,6 +262,13 @@
 
   window.DCLite = {
     define: function (name, factory) { LOGIC[name] = factory; },
+    lang: function () { return LANG; },
+    setLang: function (l) {
+      try { localStorage.setItem('fb-lang', l); } catch (e) {}
+      setI18N(l);
+      for (var i = 0; i < ALL.length; i++) if (ALL[i].host && ALL[i].host.isConnected) ALL[i].update();
+      document.dispatchEvent(new CustomEvent('dc:lang', { detail: l }));
+    },
     defaults: function (o) { for (var k in o) DEFS[k] = o[k]; },
     mount: function (name, props, el) {
       document.querySelectorAll('template[data-dc]').forEach(function (t) { TPL[t.getAttribute('data-dc')] = t; });

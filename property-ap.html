@@ -79,7 +79,7 @@ body{margin:0}
 .fbh-lbl{font-size:11px;letter-spacing:0.2em;color:#A45F4C}
 .fbh-in{font-family:General Sans,sans-serif;font-size:16px;color:#261C19;background:transparent;border:none;border-bottom:1px solid rgba(38,28,25,0.35);padding:9px 0;border-radius:0;outline-offset:4px;width:100%;box-sizing:border-box}
 .fbh-in:focus{border-bottom-color:#A45F4C}
-.fbh-lang a{opacity:.55;transition:opacity .25s ease}.fbh-lang a:hover{opacity:1}.fbh-lang a.is-cur{opacity:1;text-decoration:underline!important;text-underline-offset:5px}
+.fbh-lang button{opacity:.55;transition:opacity .25s ease}.fbh-lang button:hover{opacity:1}.fbh-lang button.is-cur{opacity:1;text-decoration:underline;text-underline-offset:5px}
 </style>
 <style>
 @font-face{font-family:"Recia";src:url("assets/c1a434865c74be167c97739b9eb11b25.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
@@ -460,7 +460,7 @@ body{margin:0}
 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
 <nav aria-label="Language" class="fbh-lang" style="display: inline-flex; align-items: center; gap: 2px; margin-right: 6px; font-size: 11px; letter-spacing: 0.14em">
 <sc-for list="{{langs}}" as="g" hint-placeholder-count="3">
-<a href="{{g.href}}" hreflang="{{g.code}}" lang="{{g.code}}" aria-current="{{g.cur}}" class="{{g.cls}}" style="padding: 6px 7px; text-decoration: none; color: inherit">{{g.label}}</a>
+<button type="button" onClick="{{g.pick}}" lang="{{g.code}}" aria-pressed="{{g.cur}}" class="{{g.cls}}" style="padding: 6px 7px; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer">{{g.label}}</button>
 </sc-for>
 </nav>
 <button type="button" onClick="{{open}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid currentColor; background: transparent; color: inherit; font-family: General Sans, sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 6px"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M220,144v64a4,4,0,0,1-4,4H40a4,4,0,0,1-4-4V144a4,4,0,0,1,8,0v60H212V144a4,4,0,0,1,8,0Zm-94.83,2.83a4,4,0,0,0,5.66,0l40-40a4,4,0,1,0-5.66-5.66L132,134.34V32a4,4,0,0,0-8,0V134.34L90.83,101.17a4,4,0,0,0-5.66,5.66Z"></path></svg>Get the brochure</button>
@@ -598,6 +598,7 @@ body{margin:0}
 </div>
 </footer>
 </template>
+<script src="assets/i18n.js"></script>
 <script src="assets/dc-lite.js"></script>
 <script>
 DCLite.defaults({"Fracao2": {"code": "Q"}, "Header": {"active": "home"}});
@@ -1011,14 +1012,10 @@ var chip = function (label, on, pick) {
 return { label: label, pressed: on ? 'true' : 'false', pick: pick, style: 'min-height: 38px; padding: 0 14px; border-radius: 6px; cursor: pointer; font-family: General Sans, sans-serif; font-size: 13px; border: 1px solid ' + (on ? '#261C19' : 'rgba(38,28,25,0.3)') + '; background: ' + (on ? '#261C19' : 'transparent') + '; color: ' + (on ? '#F4EEEA' : '#261C19') };
 };
 var a = this.props.active || 'home';
-var loc = typeof location !== 'undefined' ? location.pathname : '';
-var lm = /\/(fr|pt)\/([^\/]*)$/.exec(loc);
-var curLang = lm ? lm[1] : 'en';
-var file = (lm ? lm[2] : loc.split('/').pop()) || 'index.html';
-var live = (/\.html$/.test(file) && !/\.dc\.html$/.test(file)) || /\/$/.test(loc);
+var DL = typeof window !== 'undefined' ? window.DCLite : null;
+var curLang = DL && DL.lang ? DL.lang() : 'en';
 var langs = [['en', 'EN'], ['fr', 'FR'], ['pt', 'PT']].map(function (g) {
-var href = !live ? '#' : (g[0] === 'en' ? (curLang === 'en' ? file : '../' + file) : (curLang === 'en' ? g[0] + '/' + file : '../' + g[0] + '/' + file));
-return { code: g[0], label: g[1], href: href, cur: g[0] === curLang ? 'true' : 'false', cls: g[0] === curLang ? 'is-cur' : '' };
+return { code: g[0], label: g[1], cur: g[0] === curLang ? 'true' : 'false', cls: g[0] === curLang ? 'is-cur' : '', pick: function () { if (DL && DL.setLang) DL.setLang(g[0]); } };
 });
 var L = [['story', 'The Story', 'the-story.html'], ['project', 'The Project', 'the-project.html'], ['residences', 'Properties', 'properties.html'], ['location', 'Location', 'location.html'], ['gallery', 'Gallery', 'gallery.html'], ['contact', 'Contact', 'contact.html']];
 return {
