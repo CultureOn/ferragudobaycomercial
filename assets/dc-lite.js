@@ -28,6 +28,22 @@
     return v;
   }
   var WHOLE = /^\s*\{\{([^}]+)\}\}\s*$/;
+  var I18N = window.DC_I18N || null;
+  var TR_ATTRS = { alt: 1, 'aria-label': 1, placeholder: 1, title: 1 };
+  function tr(s) {
+    if (!I18N || typeof s !== 'string') return s;
+    var k = s.trim();
+    if (!k) return s;
+    var d = I18N.dict[k];
+    if (d != null) return s.replace(k, d);
+    var R = I18N.rules || [];
+    for (var i = 0; i < R.length; i++) { var m = R[i][0].exec(k); if (m) return s.replace(k, R[i][1](m)); }
+    return s;
+  }
+  function trTpl(raw, scope) {
+    if (I18N) { var k = raw.trim(); if (k && I18N.dict[k] != null && k.indexOf('{{') >= 0) return raw.replace(k, I18N.dict[k]).replace(ANY, function (_, p) { var v = lookup(scope, p); return v == null ? '' : tr(String(v)); }); }
+    return tr(interp(raw, scope));
+  }
   var ANY = /\{\{([^}]+)\}\}/g;
   function interp(str, scope) {
     return str.replace(ANY, function (_, p) { var v = lookup(scope, p); return v == null ? '' : String(v); });
@@ -38,7 +54,7 @@
 
   // Build a virtual tree (plain objects) from template nodes + scope.
   function build(node, scope, out, owner) {
-    if (node.nodeType === 3) { out.push({ t: '#text', v: interp(node.nodeValue, scope) }); return; }
+    if (node.nodeType === 3) { out.push({ t: '#text', v: trTpl(node.nodeValue, scope) }); return; }
     if (node.nodeType !== 1) return;
     var tag = node.localName;
     if (tag === 'sc-if') {
@@ -82,6 +98,7 @@
         continue;
       }
       var v = w ? lookup(scope, w[1]) : (raw.indexOf('{{') >= 0 ? interp(raw, scope) : raw);
+      if (I18N && TR_ATTRS[n] && !(tag === 'section' && n === 'aria-label')) v = w ? tr(v) : trTpl(raw, scope);
       el.attrs[n] = v;
     }
     kids(node, scope, el.c, owner);
